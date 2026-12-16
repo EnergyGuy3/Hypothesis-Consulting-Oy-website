@@ -65,35 +65,46 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="services-title">What we do</h2>
-          <p>Traditional consulting leans on intuition and generic frameworks. We start from a testable question and let data and method drive every recommendation.</p>
+          <p>Hunches are cheap; evidence is where it gets interesting. Bring us a hard question and we bring the data, the method and a healthy dose of curiosity. Here is where we love to dig in.</p>
         </div>
 
-        <dl class="service-list">
-          <div class="service">
-            <dt>Evidence-based strategy</dt>
-            <dd>Business and sustainability strategy built on tested hypotheses rather than opinion: market and technology assessments, scenario analysis and quantified trade-offs between options.</dd>
-          </div>
-          <div class="service">
-            <dt>Sustainability and climate impact</dt>
-            <dd>Carbon footprints and life-cycle assessments to ISO 14040/14044, decarbonisation roadmaps and sustainability metrics that hold up in reporting and audit.</dd>
-          </div>
-          <div class="service">
-            <dt>Energy systems</dt>
-            <dd>Feasibility and investment analysis for energy projects, such as data-centre waste-heat reuse, electrification and flexibility, with transparent cost and emission models.</dd>
-          </div>
-          <div class="service">
-            <dt>ICT and AI energy efficiency</dt>
-            <dd>Measuring and reducing the energy use of networks, data centres and machine-learning models, from a single training run to the whole infrastructure.</dd>
-          </div>
-          <div class="service">
-            <dt>Data science and AI</dt>
-            <dd>Predictive models, machine learning and analysis pipelines built on your own data, documented and reproducible so your team can keep using them.</dd>
-          </div>
-          <div class="service">
-            <dt>Independent review and due diligence</dt>
-            <dd>A scientific second opinion on technical claims, vendor promises, studies and business cases, before you commit money or reputation to them.</dd>
-          </div>
-        </dl>
+        <ul class="service-list">
+          <li class="service">
+            <h3>Evidence-based strategy</h3>
+            <p>Big strategic bets deserve better than gut feeling. We turn them into testable hypotheses, run the scenarios and prune the paths that don't hold up, so you walk into the boardroom with the one that does.</p>
+            <canvas class="viz" data-viz="branches" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Sustainability and climate impact</h3>
+            <p>From raw materials to end of life, we map where your footprint really comes from and go after the cuts that matter most. Life-cycle assessments to ISO 14040/14044, and reporting that sails through an audit.</p>
+            <canvas class="viz" data-viz="lifecycle" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Futures, visions and scenarios</h3>
+            <p>What will your market, your technology or your energy system look like in 2035? Drawing on our wide mix of experience, contacts and insight, we map the plausible futures and help you build a vision that holds up in more than one of them.</p>
+            <canvas class="viz" data-viz="futures" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Energy systems</h3>
+            <p>Waste heat that warms a neighbourhood, electrification that pays for itself, flexibility that earns: we model the kilowatt-hours and the euros, so you can build with confidence.</p>
+            <canvas class="viz" data-viz="heat" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>ICT and AI energy efficiency</h3>
+            <p>Every network, data centre and AI model leaves an energy trace. We measure it, hunt down the waste and show you how far the curve can drop, without slowing anything down.</p>
+            <canvas class="viz" data-viz="power" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Data science and AI</h3>
+            <p>We fit models to your data, stress-test them until they behave, and hand them over fully documented, so the insight keeps working long after we've left.</p>
+            <canvas class="viz" data-viz="fit" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Independent review and due diligence</h3>
+            <p>Before you sign, publish or invest, we read the fine print with a scientist's eye. Claims get checked, sources get traced, and red flags get raised while they're still cheap to fix.</p>
+            <canvas class="viz" data-viz="review" aria-hidden="true"></canvas>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -102,12 +113,16 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="approach-title">How a project runs</h2>
-          <p>Our name is our method. Every engagement follows the path of a good study, and AI tools do the heavy lifting at each step, so evidence arrives far faster than in traditional research. People stay in charge of the questions and the conclusions.</p>
+          <p>Our name is our method! Every engagement follows the path of a good study, and AI tools do the heavy lifting at each step, so evidence arrives far faster than in traditional research. People stay firmly in charge of the questions and the conclusions.</p>
         </div>
         <ol class="steps">
           <li>
             <h3>Hypothesis</h3>
             <p>We agree on the question and state what we expect to find, so the work has a clear target and a clear way to be wrong. AI-assisted literature review shows what is already known, with every finding linked to its source.</p>
+          </li>
+          <li>
+            <h3>Team</h3>
+            <p>For every task we hand-pick a dream team from our pool of top specialists and freelance researchers, so each question is tackled by people who know that field inside out.</p>
           </li>
           <li>
             <h3>Method</h3>
@@ -130,12 +145,26 @@
       </div>
     </section>
 
-    <!-- MOTTO: a popular paraphrase of Kant, not a verbatim quotation, so it is credited "after Kant" -->
+    <!-- MOTTO: a popular paraphrase of Kant, not a verbatim quotation, so it is credited "after Kant".
+         The animation (js/motto.js) is an illustration, not a real model. -->
     <section class="motto" aria-label="Our motto">
-      <div class="wrap">
-        <figure>
+      <div class="wrap motto-inner">
+        <figure class="motto-quote">
           <blockquote><p>Do the right thing because it is right.</p></blockquote>
           <figcaption>Our motto, after Immanuel Kant&#8217;s ethics of duty</figcaption>
+        </figure>
+        <figure class="kant" aria-label="Animation: a portrait of Immanuel Kant emerges from noise while a classifier identifies him">
+          <canvas id="kant" width="480" height="480" aria-hidden="true"></canvas>
+          <div class="kant-panel" aria-hidden="true">
+            <p id="kant-step">Denoising: step 0 of 50</p>
+            <ol class="classifier">
+              <li data-k="kant"><span>Immanuel Kant</span><b>0%</b><i></i></li>
+              <li data-k="newton"><span>Isaac Newton</span><b>0%</b><i></i></li>
+              <li data-k="voltaire"><span>Voltaire</span><b>0%</b><i></i></li>
+              <li data-k="smith"><span>Adam Smith</span><b>0%</b><i></i></li>
+            </ol>
+          </div>
+          <figcaption>An illustration of generative AI: the portrait is denoised step by step while a classifier grows more certain who it shows.</figcaption>
         </figure>
       </div>
     </section>
@@ -183,6 +212,8 @@
   </footer>
 
   <script src="js/network.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/motto.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
