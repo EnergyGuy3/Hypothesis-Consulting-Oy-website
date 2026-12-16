@@ -150,30 +150,61 @@ nav a:hover { color: var(--text); }
 .service p { color: var(--muted); max-width: 36rem; }
 .service .viz { width: 100%; height: 7.5rem; }
 
-/* Approach: one line through four numbered nodes */
+/* Approach: a state machine (diagram built by js/process.js) */
 .approach { background: var(--night-2); }
-.steps {
-  list-style: none; margin: 0; padding: 0; counter-reset: step;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem); position: relative;
+.machine {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: center;
 }
-.steps::before {
-  content: ""; position: absolute; left: 1.25rem; right: calc(20% - 1.25rem); top: 1.25rem;
-  height: 1px; background: linear-gradient(90deg, var(--signal), var(--leaf));
-  opacity: 0.6;
+.machine-diagram { margin: 0; }
+#loop { width: 100%; max-width: 36rem; overflow: visible; }
+#loop .edge { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke .3s; }
+#loop .edge.loop { stroke-dasharray: 5 6; stroke: color-mix(in srgb, var(--amber) 45%, var(--line)); }
+#loop .edge.hot { stroke: var(--leaf); }
+#loop .edge.loop.hot { stroke: var(--amber); }
+#loop .arrow-head { fill: var(--muted); }
+#loop .arrow-head.loop { fill: var(--amber); }
+#loop .edge-label { fill: var(--muted); font-family: var(--sans); font-size: 17px; }
+#loop .node { cursor: pointer; }
+#loop .halo { fill: none; stroke: var(--leaf); stroke-width: 1.5; opacity: 0; transition: opacity .4s; }
+#loop .disc { fill: var(--night); stroke: var(--signal); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+#loop .node:hover .disc { stroke: var(--leaf); }
+#loop .node-n { fill: var(--muted); font-family: var(--mono); font-size: 15px; text-anchor: middle; }
+#loop .node-name { fill: var(--text); font-family: var(--sans); font-weight: 600; font-size: 19px; text-anchor: middle; }
+#loop .node.active .disc { fill: var(--leaf); stroke: var(--leaf); }
+#loop .node.active .halo { opacity: 0.6; }
+#loop .node.active .node-name, #loop .node.active .node-n { fill: var(--night); }
+#loop .token { fill: var(--leaf); }
+#loop .token-glow { fill: var(--leaf); opacity: 0.2; }
+
+.states { list-style: none; margin: 0; padding: 0; }
+.states li { border-top: 1px solid var(--line); }
+.states li:last-child { border-bottom: 1px solid var(--line); }
+.states button {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; align-items: center; gap: 0.9rem; width: 100%;
+  padding-block: 0.85rem;
+  font-family: var(--sans); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.02em;
+  color: var(--muted); transition: color .3s;
 }
-.steps li { counter-increment: step; position: relative; }
-.steps li::before {
-  content: counter(step);
-  display: grid; place-items: center; position: relative;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  border: 1px solid var(--signal); background: var(--night-2);
-  font-family: var(--mono); font-size: 0.9rem; color: var(--text);
-  margin-bottom: 1.5rem;
+.states button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.states button:hover, .states li.active button { color: var(--text); }
+.state-n {
+  display: grid; place-items: center; flex: none;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  border: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; font-weight: 400;
+  transition: background-color .3s, border-color .3s, color .3s;
 }
-.steps li:last-child::before { border-color: var(--leaf); background: var(--leaf); color: var(--night); }
-.steps h3 { font-size: var(--step-1); margin-bottom: 0.6rem; letter-spacing: -0.02em; }
-.steps p { color: var(--muted); font-size: 1rem; }
+.states li.active .state-n { background: var(--leaf); border-color: var(--leaf); color: var(--night); }
+.states p {
+  color: var(--muted); max-width: 32rem;
+  display: grid; grid-template-rows: 0fr; overflow: hidden;
+  margin: 0; padding-left: 2.8rem;
+  max-height: 0; opacity: 0;
+  transition: max-height .5s ease, opacity .4s ease, padding .4s ease;
+}
+.states li.active p { max-height: 12rem; opacity: 1; padding-bottom: 1rem; }
+@media (prefers-reduced-motion: reduce) { .states p { transition: none; } }
 
 /* About */
 .about-inner {
@@ -219,13 +250,11 @@ nav a:hover { color: var(--text); }
   .readout dl { justify-content: flex-start; gap: 1.5rem; }
   .readout figcaption { margin-left: 0; }
   .section-head, .service, .about-inner { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
-  .steps::before { display: none; }
   .portrait { width: 9rem; font-size: 1.75rem; }
 }
 @media (max-width: 560px) {
   nav li:not(:last-child) { display: none; }
-  .steps, .principles { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
 }
 
 /* Tooling note under the approach steps */
@@ -318,3 +347,8 @@ nav a:hover { color: var(--text); }
 .stamp-ring { fill: var(--tone); font-family: var(--sans); font-size: 8.4px; font-weight: 600; letter-spacing: 0.04em; }
 .stamp-big { position: relative; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1; }
 .stamp-small { position: relative; font-size: 0.62rem; line-height: 1.2; color: var(--text); max-width: 5.2rem; margin-top: 0.25rem; }
+
+@media (max-width: 860px) {
+  .machine { grid-template-columns: 1fr; }
+  #loop { max-width: 26rem; margin-inline: auto; }
+}
