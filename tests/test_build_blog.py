@@ -51,3 +51,13 @@ def test_cards_are_newest_first() -> None:
 def test_replace_between_keeps_surroundings() -> None:
     text = f"a{bb.START}x{bb.END}b"
     assert bb.replace_between(text, "y") == f"a{bb.START}\ny\n{bb.END}b"
+
+
+def test_share_link_and_sitemap_use_site_address() -> None:
+    post = bb.parse_post(GOOD, "t")
+    page = bb.render_post(post, "{{url}} {{share}}")
+    assert "https://hypothesisconsulting.fi/blog/t.html" in page
+    assert "share-offsite/?url=https%3A%2F%2Fhypothesisconsulting.fi%2Fblog%2Ft.html" in page
+    sitemap = bb.render_sitemap([post], dt.date(2026, 12, 16))
+    assert "<loc>https://hypothesisconsulting.fi/</loc>" in sitemap
+    assert "<loc>https://hypothesisconsulting.fi/blog/t.html</loc>" in sitemap

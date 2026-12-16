@@ -12,7 +12,8 @@ Each post is a Markdown file with a small front matter block::
 Running ``python tools/build_blog.py`` from the repository root writes
 ``blog/<slug>.html`` for every post (the slug is the file name) and rewrites
 the post list in ``index.html`` between the ``BLOG:START`` and ``BLOG:END``
-markers, newest first.
+markers, newest first. It also writes ``sitemap.xml`` for the home page and
+every post, using the site's address in ``SITE_URL``.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import re
+import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,6 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "blog" / "posts"
 TEMPLATE = ROOT / "blog" / "_template.html"
 INDEX = ROOT / "index.html"
+SITE_URL = "https://hypothesisconsulting.fi"
+SITEMAP = ROOT / "sitemap.xml"
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 REQUIRED = ("title", "date", "summary")
 
@@ -105,6 +109,38 @@ def parse_post(text: str, slug: str) -> Post:
     )
 
 
+def post_url(post: Post) -> str:
+    """Return the public address of a post page."""
+    return f"{SITE_URL}/blog/{post.slug}.html"
+
+
+def render_sitemap(posts: list[Post], today: dt.date) -> str:
+    """Render ``sitemap.xml`` for the home page and every post.
+
+    Parameters
+    ----------
+    posts : list of Post
+        All posts.
+    today : datetime.date
+        Last-modified date for the home page.
+
+    Returns
+    -------
+    str
+        The sitemap document.
+    """
+    entries = [(f"{SITE_URL}/", today)] + [(post_url(p), p.date) for p in posts]
+    urls = "\n".join(
+        f"  <url><loc>{html.escape(loc)}</loc><lastmod>{d.isoformat()}</lastmod></url>"
+        for loc, d in entries
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n"
+    )
+
+
 def render_post(post: Post, template: str) -> str:
     """Fill the page template for one post.
 
@@ -127,7 +163,11 @@ def render_post(post: Post, template: str) -> str:
             f'        <a class="btn btn-quiet" href="{html.escape(post.linkedin)}" '
             'target="_blank" rel="noopener">Join the discussion on LinkedIn</a>\n'
         )
+    url = post_url(post)
+    share = "https://www.linkedin.com/sharing/share-offsite/?url=" + urllib.parse.quote(url, safe="")
     values = {
+        "url": url,
+        "share": html.escape(share),
         "title": html.escape(post.title),
         "summary": html.escape(post.summary),
         "date": post.date.isoformat(),
@@ -187,7 +227,8 @@ def main() -> None:
         out.write_text(render_post(post, template), encoding="utf-8", newline="\n")
     index = INDEX.read_text(encoding="utf-8")
     INDEX.write_text(replace_between(index, render_cards(posts)), encoding="utf-8", newline="\n")
-    print(f"Built {len(posts)} post(s).")
+    SITEMAP.write_text(render_sitemap(posts, dt.date.today()), encoding="utf-8", newline="\n")
+    print(f"Built {len(posts)} post(s) and the sitemap.")
 
 
 if __name__ == "__main__":

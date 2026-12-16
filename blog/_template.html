@@ -10,10 +10,12 @@
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:500&display=swap">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="canonical" href="{{url}}">
   <meta property="og:type" content="article">
+  <meta property="og:url" content="{{url}}">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{summary}}">
-  <meta property="og:image" content="../assets/logo-mark.png">
+  <meta property="og:image" content="https://hypothesisconsulting.fi/assets/logo-mark.png">
 </head>
 <body>
   <header class="site-header scrolled">
@@ -41,16 +43,11 @@
 {{body}}
       </div>
       <div class="post-share">
-        <a class="btn btn-primary" id="share" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a class="btn btn-primary" id="share" href="{{share}}" target="_blank" rel="noopener">Share on LinkedIn</a>
 {{linkedin}}        <a class="post-back" href="../index.html#blog">All posts</a>
       </div>
     </article>
   </main>
 
-  <script>
-    // Point the share button at this page's own address.
-    document.getElementById("share").href =
-      "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(location.href.split("#")[0]);
-  </script>
 </body>
 </html>
