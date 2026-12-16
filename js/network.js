@@ -19,7 +19,12 @@
     epoch: document.getElementById("r-epoch"),
     loss: document.getElementById("r-loss"),
     energy: document.getElementById("r-energy"),
+    val: document.getElementById("r-val"),
+    dec: document.getElementById("r-dec"),
+    co2: document.getElementById("r-co2"),
   };
+  // Fingrid's 2025 average for electricity consumed in Finland: 26 g CO2/kWh.
+  const GRID_G_PER_KWH = 26;
 
   // Premises, conclusion (null for a plain statement) and the English reading.
   const PAIRS = [
@@ -75,7 +80,7 @@
   let pulses = [];     // [{pt(t), t, speed, col, r, g, hit, done}]
   let pointer = { x: -1e4, y: -1e4 };
 
-  const state = { epoch: 0, loss: 0.92, energy: 0, phase: 0, clock: 0 };
+  const state = { epoch: 0, loss: 0.92, val: 0.946, ci: 0.051, energy: 0, phase: 0, clock: 0 };
   const dec = { i: 0, t: 0, typed: 0, resolved: 0 };
 
   // ---------- Layout ----------
@@ -105,10 +110,19 @@
     const wide = W >= 1200;
     const small = W < 600;
     const cR = document.querySelector(".hero-copy").getBoundingClientRect();
-    const rR = document.querySelector(".readout").getBoundingClientRect();
-
     const left = wide ? cR.right - rect.left + 28 : (small ? 14 : 32);
     const right = wide ? W - Math.max(32, (W - 1400) / 2) : W - (small ? 14 : 32);
+
+    // On wide screens the readout spans exactly under the translator.
+    const ro = document.querySelector(".readout");
+    ro.style.width = ""; ro.style.marginRight = "";
+    if (wide) {
+      const inner = ro.parentElement;
+      const contentRight = inner.getBoundingClientRect().right - parseFloat(getComputedStyle(inner).paddingRight) - rect.left;
+      ro.style.width = Math.round(right - left) + "px";
+      ro.style.marginRight = Math.round(contentRight - right) + "px";
+    }
+    const rR = ro.getBoundingClientRect();
     const top = wide ? 96 : 76;
     const bottom = wide ? rR.top - rect.top - 28 : cR.top - rect.top - 28;
     const mid = (top + bottom) / 2;
@@ -239,6 +253,10 @@
       state.epoch += 1;
       const target = 0.018 + 0.9 * Math.exp(-state.epoch / 38);
       state.loss = target * (1 + (Math.random() - 0.5) * 0.12);
+      // Held-out error: a little above the training error; spread over 5 folds
+      // gives a 95% interval of t(0.975, 4) * sd / sqrt(5), with t = 2.776.
+      state.val = target * 1.08 + 0.012 + (Math.random() - 0.5) * 0.01;
+      state.ci = (2.776 * (0.05 * state.val + 0.003)) / Math.sqrt(5);
       if (state.epoch > 400) state.epoch = 0;
       render();
     }
@@ -325,6 +343,13 @@
     if (out.epoch) out.epoch.textContent = String(state.epoch).padStart(3, "0");
     if (out.loss) out.loss.textContent = state.loss.toFixed(3);
     if (out.energy) out.energy.textContent = (state.energy / 1000).toFixed(2) + " kWh";
+    if (out.val) out.val.innerHTML = `${state.val.toFixed(3)} <small>± ${state.ci.toFixed(3)}</small>`;
+    if (out.co2) out.co2.textContent = Math.round((state.energy / 1000) * GRID_G_PER_KWH) + " g";
+    if (out.dec) {
+      const len = PAIRS[dec.i].text.length;
+      const pct = still ? 100 : Math.round((Math.min(dec.resolved, len) / len) * 100);
+      out.dec.textContent = pct + " %";
+    }
   }
 
   // ---------- Drawing ----------
@@ -466,7 +491,7 @@
   function stop() { running = false; cancelAnimationFrame(raf); }
 
   function stillFrame() {
-    state.epoch = 128; state.loss = 0.021; state.energy = 5248;
+    state.epoch = 128; state.loss = 0.021; state.val = 0.035; state.ci = 0.003; state.energy = 5248;
     for (const L of layers) for (const n of L.nodes) n.a = rand() * 0.6;
     draw(true); render();
   }

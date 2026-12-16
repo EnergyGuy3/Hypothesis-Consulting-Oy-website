@@ -53,10 +53,13 @@
           <p class="sr-only">The network beside the headline translates rules of logic into plain English, for example: (H → E), ¬E ⊢ ¬H means if the hypothesis implies the evidence and the evidence is absent, the hypothesis is false.</p>
           <dl>
             <div><dt>Iteration</dt><dd id="r-epoch">000</dd></div>
-            <div><dt>Error</dt><dd id="r-loss">0.920</dd></div>
+            <div><dt>Training error</dt><dd id="r-loss">0.920</dd></div>
+            <div><dt>Validation error, 5-fold</dt><dd id="r-val">0.946 <small>± 0.051</small></dd></div>
+            <div><dt>Sentence decoded</dt><dd id="r-dec">0 %</dd></div>
             <div class="energy"><dt>Energy used</dt><dd id="r-energy">0.00 kWh</dd></div>
+            <div class="energy"><dt>CO₂ emitted</dt><dd id="r-co2">0 g</dd></div>
           </dl>
-          <figcaption>A model is learning on this page. Its error falls while its energy use keeps rising. We help you see both sides.</figcaption>
+          <figcaption>A simulated model learns on this page. Its validation error (mean of five folds, 95% interval) tracks its training error, so it learns rather than memorises, while energy use and emissions keep rising (Finnish grid, 26 g CO₂/kWh). We help you see both sides.</figcaption>
         </figure>
       </div>
     </section>
