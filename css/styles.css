@@ -256,3 +256,13 @@ nav a:hover { color: var(--text); }
 }
 .autonomio-mark:hover { border-color: #9fb7d9; }
 .site-footer a { color: var(--text); }
+
+/* Motto */
+.motto { padding-block: clamp(4.5rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+.motto figure { margin: 0; }
+.motto blockquote { margin: 0; }
+.motto blockquote p {
+  font-size: var(--step-4); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
+  max-width: 15ch;
+}
+.motto figcaption { margin-top: 1.5rem; color: var(--muted); }
