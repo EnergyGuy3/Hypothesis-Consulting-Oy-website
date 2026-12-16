@@ -10,6 +10,7 @@ Static one-page website for Hypothesis Consulting Oy (English only). Plain HTML,
 - `js/process.js`: the project process as an animated state machine with feedback loops
 - `js/services.js`: one small canvas animation per service
 - `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
+- `js/tooling.js`: the Autonomio credit, stepping through the tools with an illustrative log line (pauses off screen, still for reduced motion)
 - `js/main.js`: header and footer behaviour
 - `assets/`: logo mark (transparent PNG) and icons, derived from `HC logo.pptx`
 

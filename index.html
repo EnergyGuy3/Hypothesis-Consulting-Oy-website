@@ -151,9 +151,30 @@
           </ol>
         </div>
         <div class="tooling">
-          <!-- Autonomio's logo is its wordmark, set in Finlandica as on autonom.io -->
-          <a class="autonomio-mark" href="https://autonom.io" aria-label="Autonomio">AUTONOMIO</a>
-          <p>Our research workflow is augmented by the open-source tooling of Autonomio, a non-profit AI research laboratory in Finland.</p>
+          <div class="stamp stamp-autonomio" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="ring4" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+              <circle cx="60" cy="60" r="57" class="stamp-edge"/>
+              <circle cx="60" cy="60" r="37" class="stamp-inner"/>
+              <text class="stamp-ring"><textPath href="#ring4" startOffset="0" textLength="284" lengthAdjust="spacing">AUTONOMIO &#8226; NON-PROFIT AI LAB &#8226; FINLAND &#8226;</textPath></text>
+            </svg>
+            <span class="stamp-big">Augmented</span>
+            <span class="stamp-small">since 2014</span>
+          </div>
+          <div class="tooling-body">
+            <!-- Autonomio's logo is its wordmark, set in Finlandica as on autonom.io -->
+            <a class="autonomio-mark" href="https://autonom.io" aria-label="Autonomio">AUTONOMIO</a>
+            <p class="tooling-lede">Our research workflow runs on open-source tools from Autonomio, a non-profit AI research laboratory in Finland founded in 2014. They are built to run on an ordinary laptop, so rigorous analysis does not need a data centre.</p>
+            <ul class="tools">
+              <li data-tool="0"><a href="https://github.com/autonomio/talos"><b>Talos</b><span>hyperparameter experiments for deep learning</span></a></li>
+              <li data-tool="1"><a href="https://github.com/autonomio/Milfoil"><b>Milfoil</b><span>multi-solver evidence profiles for claims</span></a></li>
+              <li data-tool="2"><a href="https://github.com/autonomio/canary"><b>Canary</b><span>cited research and repeatable revisions</span></a></li>
+              <li data-tool="3"><a href="https://github.com/autonomio/wrangle"><b>Wrangle</b><span>reproducible data preparation</span></a></li>
+              <li data-tool="4"><a href="https://github.com/autonomio/EasyEnergy"><b>EasyEnergy</b><span>energy use of machine-learning runs</span></a></li>
+            </ul>
+            <p class="tool-log" aria-hidden="true"><span class="tool-log-name">talos</span><span class="tool-log-text"></span><span class="tool-log-caret"></span></p>
+            <p class="tooling-links"><a href="https://autonom.io">autonom.io</a><a href="https://github.com/autonomio">github.com/autonomio</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -269,6 +290,7 @@
   <script src="js/process.js" defer></script>
   <script src="js/services.js" defer></script>
   <script src="js/motto.js" defer></script>
+  <script src="js/tooling.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

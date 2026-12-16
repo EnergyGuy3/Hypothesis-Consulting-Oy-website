@@ -280,23 +280,66 @@ nav a:hover { color: var(--text); }
   .principles { grid-template-columns: 1fr; }
 }
 
-/* Tooling note under the approach steps */
+/* Autonomio credit under the approach steps */
 .tooling {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.75rem;
+  --autonomio: #9fb7d9;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 2.25rem;
   border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem;
-  color: var(--muted);
+  display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  align-items: start; color: var(--muted);
 }
-.tooling p { max-width: 38rem; }
+.tooling .stamp-autonomio { --tone: var(--autonomio); width: 10rem; }
+.stamp-autonomio .stamp-big { font-size: 1.05rem; }
+.stamp-autonomio svg { animation: stamp-spin 48s linear infinite; transition: none; }
+.stamp-autonomio:hover svg { transform: none; }
+@keyframes stamp-spin { from { transform: rotate(-12deg); } to { transform: rotate(348deg); } }
+@media (prefers-reduced-motion: reduce) { .stamp-autonomio svg { animation: none; } }
+.tooling-body { display: grid; gap: 1.1rem; justify-items: start; }
+.tooling-lede { max-width: 40rem; margin: 0; }
 .autonomio-mark {
   font-family: "Finlandica", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   font-weight: 500; font-size: 1.35rem; letter-spacing: 0.35em;
-  color: #9fb7d9; text-decoration: none;
-  padding: 0.7rem 0.75rem 0.7rem 1.1rem;
+  color: var(--autonomio); text-decoration: none;
+  padding: 0.6rem 0.75rem 0.6rem 1.1rem;
   border: 1px solid var(--line); border-radius: 0.4rem;
   transition: border-color .2s;
 }
-.autonomio-mark:hover { border-color: #9fb7d9; }
+.autonomio-mark:hover { border-color: var(--autonomio); }
+.tools {
+  list-style: none; margin: 0; padding: 0; width: 100%;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem;
+}
+@media (min-width: 1100px) { .tools { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.tools a {
+  display: grid; gap: 0.15rem; height: 100%; box-sizing: border-box;
+  padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: 0.5rem;
+  color: var(--muted); text-decoration: none; font-size: 0.85rem; line-height: 1.35;
+  transition: border-color .3s, background-color .3s, color .3s;
+}
+.tools b { font-family: var(--mono); font-weight: 500; font-size: 0.95rem; color: var(--text); }
+.tools a:hover, .tools li.on a {
+  border-color: var(--autonomio); color: var(--text);
+  background: color-mix(in srgb, var(--autonomio) 8%, transparent);
+}
+.tools li.on b { color: var(--autonomio); }
+.tool-log {
+  margin: 0; width: 100%; min-height: 1.5em;
+  font-family: var(--mono); font-size: 0.85rem; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tool-log-name { color: var(--autonomio); margin-right: 0.75rem; }
+.tool-log-name::after { content: " \203A"; color: var(--muted); }
+.tool-log-caret {
+  display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.15em;
+  background: var(--leaf); animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.tooling-links { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9rem; }
+.tooling-links a { color: var(--text); text-underline-offset: 0.25em; text-decoration-color: var(--autonomio); }
+@media (max-width: 700px) {
+  .tooling { grid-template-columns: 1fr; }
+  .tooling .stamp-autonomio { width: 8.5rem; }
+}
 .site-footer a { color: var(--text); }
 
 /* Motto with the Kant denoising animation */
