@@ -18,6 +18,30 @@
     energy: document.getElementById("r-energy"),
   };
 
+  // The network as a translator: it reads a rule of logic and writes it out
+  // in plain English. Every formula is a valid inference (or, for the last
+  // but one, a correct statement that an inference is NOT valid).
+  const PAIRS = [
+    ["(H → E), ¬E ⊢ ¬H",
+     "If the hypothesis implies the evidence and the evidence is absent, the hypothesis is false."],
+    ["(H ∧ A) → E, ¬E ⊢ ¬H ∨ ¬A",
+     "When a prediction fails, either the hypothesis or an assumption behind it is wrong."],
+    ["(H → E), E ⊬ H",
+     "A prediction that comes true does not prove the hypothesis."],
+    ["(D → I), (I → V) ⊢ D → V",
+     "If data brings insight and insight brings value, then data brings value."],
+    ["∀c (C(c) → ∃e S(e, c))",
+     "Every claim we make is supported by some piece of evidence."],
+  ];
+  const SYMS = "∀∃¬∧∨→⊢⊬⊨≡∴□◇∈⊂";
+  const LETTERS = "abcdefghijklmnopqrstuvwxyz";
+  const dec = {
+    formula: document.getElementById("dec-formula"),
+    sentence: document.getElementById("dec-sentence"),
+    i: 0, t: 0, shown: "",
+  };
+  const EPOCHS_PER_PAIR = 4;
+
   const css = getComputedStyle(document.documentElement);
   const C = {
     pos: css.getPropertyValue("--signal").trim() || "#7fd1c7",
@@ -107,7 +131,13 @@
     for (const e of edges) {
       if (e.l !== layer) continue;
       const p = dir > 0 ? 0.1 + Math.abs(e.w) * 0.35 : 0.06 + Math.abs(e.w) * 0.2;
-      if (rand() < p) pulses.push({ e, t: 0, dir });
+      if (rand() < p) {
+        const nL = layers.length - 1;
+        let g = "";
+        if (dir > 0 && layer === 0 && Math.random() < 0.55) g = pick(SYMS);
+        if (dir > 0 && layer === nL - 1 && Math.random() < 0.7) g = pick(LETTERS);
+        pulses.push({ e, t: 0, dir, g });
+      }
     }
   }
 
@@ -160,6 +190,44 @@
     }
   }
 
+  // Progress through one pair: the formula appears, then the English
+  // sentence resolves from noise, left to right, and holds.
+  function decode(dt) {
+    if (!dec.sentence) return;
+    const len = EPOCHS_PER_PAIR * STEP;
+    dec.t += dt;
+    if (dec.t >= len) {
+      dec.t -= len;
+      dec.i = (dec.i + 1) % PAIRS.length;
+      dec.formula.classList.add("fade");
+      setTimeout(() => {
+        dec.formula.textContent = PAIRS[dec.i][0];
+        dec.formula.classList.remove("fade");
+      }, 450);
+    }
+    const text = PAIRS[dec.i][1];
+    // Resolve between 0.9 and 2.9 steps into the cycle, then hold.
+    const p = Math.max(0, Math.min(1, (dec.t - STEP * 0.9) / (STEP * 2.0)));
+    const done = Math.floor(p * text.length);
+    const fade = dec.t > len - 0.5;
+    let html = "";
+    if (!fade) {
+      html = esc(text.slice(0, done));
+      if (done < text.length && p > 0) {
+        let noise = "";
+        const n = Math.min(6, text.length - done);
+        for (let k = 0; k < n; k++) {
+          const ch = text[done + k];
+          noise += ch === " " ? " " : pick(Math.random() < 0.6 ? SYMS : LETTERS);
+        }
+        html += `<span class="noise">${esc(noise)}</span>`;
+      }
+    }
+    if (html !== dec.shown) { dec.sentence.innerHTML = html; dec.shown = html; }
+  }
+  function pick(set) { return set[Math.floor(Math.random() * set.length)]; }
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
   function render() {
     if (out.epoch) out.epoch.textContent = String(state.epoch).padStart(3, "0");
     if (out.loss) out.loss.textContent = state.loss.toFixed(3);
@@ -180,7 +248,9 @@
       ctx.stroke();
     }
 
-    // Pulses travelling along edges
+    // Pulses travelling along edges; the first layer carries logic symbols
+    // in, the last layer carries letters out.
+    ctx.font = "500 12px 'Geist Mono', ui-monospace, monospace";
     for (const p of pulses) {
       const t = Math.min(1, p.t);
       const k = p.dir > 0 ? t : 1 - t;
@@ -197,6 +267,10 @@
       ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
       ctx.fillStyle = hexToRgba(col, fade);
       ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+      if (p.g) {
+        ctx.fillStyle = hexToRgba(p.e.l === 0 ? C.pos : C.node, 0.85 * fade);
+        ctx.fillText(p.g, x + 5, y - 6);
+      }
     }
 
     // Neurons
@@ -225,6 +299,7 @@
     step(dt);
     draw();
     if (Math.floor(state.clock * 4) !== Math.floor((state.clock - dt) * 4)) render();
+    decode(dt);
     raf = requestAnimationFrame(loop);
   }
   function start() {

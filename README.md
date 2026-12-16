@@ -6,7 +6,7 @@ Static one-page website for Hypothesis Consulting Oy (English only). Plain HTML,
 
 - `index.html`: all page content (hero, services, approach, about, contact)
 - `css/styles.css`: design tokens and layout
-- `js/network.js`: the live neural network in the hero (canvas; pauses off screen, still frame for reduced motion)
+- `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops
 - `js/services.js`: one small canvas animation per service
 - `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
