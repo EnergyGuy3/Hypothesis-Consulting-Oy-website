@@ -18,8 +18,9 @@
     ["talos", "searching 400 network configurations, best validation loss 0.041"],
     ["milfoil", "profiling the claim with 3 solvers: 2 agree, 1 flags a boundary case"],
     ["canary", "38 citations checked against their sources, 2 need a closer look"],
-    ["wrangle", "protocol re-run, output hash matches the published dataset"],
-    ["easyenergy", "experiment logged: 0.41 kWh, 11 g CO₂ on the Finnish grid"],
+    ["poise", "workspace ready for the project team, with its own data and notes"],
+    ["resolvent", "finding added to the world model, 3 open questions updated"],
+    ["galley", "draft report saved, every claim linked to its source"],
   ];
 
   const show = (i) => {
