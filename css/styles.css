@@ -236,3 +236,11 @@ nav a:hover { color: var(--text); }
   nav li:not(:last-child) { display: none; }
   .steps, .principles { grid-template-columns: 1fr; }
 }
+
+/* Tooling note under the approach steps */
+.tooling {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted); max-width: 44rem;
+}
+.site-footer a { color: var(--text); }
