@@ -191,12 +191,13 @@ nav a:hover { color: var(--text); }
   gap: clamp(2.5rem, 7vw, 7rem); align-items: start;
 }
 .portrait {
-  width: min(100%, 15rem); aspect-ratio: 1; border-radius: 50%;
+  width: min(100%, 15rem); height: auto; aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center;
   background: radial-gradient(circle at 35% 30%, #1d3a3e, var(--night-2));
   border: 1px solid var(--line);
   font-size: 2.5rem; font-weight: 600; letter-spacing: -0.03em; color: var(--muted);
   margin-bottom: 1.5rem;
+  object-fit: cover; object-position: 50% 30%;
 }
 .person-name { font-weight: 600; font-size: var(--step-1); letter-spacing: -0.02em; }
 .person-role { color: var(--leaf); margin-top: 0.15rem; }

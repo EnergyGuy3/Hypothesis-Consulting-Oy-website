@@ -22,4 +22,4 @@ python -m http.server 8000
 
 ## Placeholders to replace
 
-Search `index.html` for `PLACEHOLDER`: portrait photo and bio check.
+Search `index.html` for `PLACEHOLDER`: bio check.
