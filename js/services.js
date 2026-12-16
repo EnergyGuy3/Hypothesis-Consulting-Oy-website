@@ -1,0 +1,334 @@
+/* Hypothesis Consulting Oy: one small animation per service.
+   Each canvas has data-viz naming its drawing. All share one animation loop
+   that runs only while at least one of them is on screen. */
+
+(function () {
+  "use strict";
+
+  const canvases = [...document.querySelectorAll("canvas.viz")];
+  if (!canvases.length) return;
+
+  const css = getComputedStyle(document.documentElement);
+  const v = (n, f) => css.getPropertyValue(n).trim() || f;
+  const C = {
+    text: v("--text", "#e6efea"),
+    muted: v("--muted", "#93a8a2"),
+    line: v("--line", "#22393b"),
+    leaf: v("--leaf", "#8dc73f"),
+    signal: v("--signal", "#7fd1c7"),
+    amber: v("--amber", "#f2b84b"),
+  };
+  const rgba = (hex, a) => {
+    const n = parseInt(hex.replace("#", ""), 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  };
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Deterministic pseudo-random numbers from an integer.
+  const hash = (i) => {
+    const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+
+  /* ---------- 1. Strategy: hypotheses branch out, weak paths are pruned ---------- */
+  function branches(ctx, w, h, t) {
+    const cyc = 6, u = t % cyc, k = Math.floor(t / cyc);
+    const levels = [[0.5], [0.28, 0.72], [0.16, 0.4, 0.6, 0.84], [0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92]];
+    const xs = [0.08, 0.38, 0.66, 0.92];
+    // The surviving path this cycle
+    const best = [0, Math.floor(hash(k) * 2)];
+    best.push(best[1] * 2 + Math.floor(hash(k + 9) * 2));
+    best.push(best[2] * 2 + Math.floor(hash(k + 17) * 2));
+    const prune = ease((u - 2.6) / 0.8);
+    for (let l = 0; l < 3; l++) {
+      const grow = ease((u - l * 0.7) / 0.7);
+      levels[l].forEach((y, i) => {
+        for (let j = 0; j < 2; j++) {
+          const c = i * 2 + j;
+          const onPath = best[l] === i && best[l + 1] === c;
+          const x0 = xs[l] * w, y0 = y * h, x1 = xs[l + 1] * w, y1 = levels[l + 1][c] * h;
+          const xm = lerp(x0, x1, 0.5);
+          ctx.strokeStyle = onPath ? rgba(C.leaf, lerp(0.6, 1, prune)) : rgba(C.signal, lerp(0.55, 0.12, prune));
+          ctx.lineWidth = onPath ? lerp(1.2, 2.2, prune) : 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          // elbow path, drawn progressively
+          const pts = [[xm, y0], [xm, y1], [x1, y1]];
+          let px = x0, py = y0, total = Math.abs(xm - x0) + Math.abs(y1 - y0) + Math.abs(x1 - xm);
+          let left = total * grow;
+          for (const [qx, qy] of pts) {
+            const seg = Math.hypot(qx - px, qy - py);
+            if (left <= 0) break;
+            const f = Math.min(1, left / seg);
+            ctx.lineTo(lerp(px, qx, f), lerp(py, qy, f));
+            left -= seg; px = qx; py = qy;
+          }
+          ctx.stroke();
+        }
+      });
+    }
+    // nodes
+    levels.forEach((col, l) => col.forEach((y, i) => {
+      const shown = l === 0 || ease((u - (l - 1) * 0.7 - 0.6) / 0.2) > 0.5;
+      if (!shown) return;
+      const onPath = best[l] === i;
+      ctx.fillStyle = onPath && prune > 0.5 ? C.leaf : rgba(C.text, onPath ? 0.9 : lerp(0.7, 0.25, prune));
+      ctx.beginPath(); ctx.arc(xs[l] * w, y * h, l === 3 && onPath && prune > 0.5 ? 4 : 2.6, 0, Math.PI * 2); ctx.fill();
+    }));
+  }
+
+  /* ---------- 2. Sustainability: life-cycle footprint, before and after ---------- */
+  function lifecycle(ctx, w, h, t) {
+    const before = [0.55, 0.42, 0.92, 0.2];
+    const after = [0.46, 0.33, 0.38, 0.1];
+    const cyc = 6, u = t % cyc;
+    const m = u < 1.2 ? 0 : u < 2.6 ? ease((u - 1.2) / 1.4) : u < 4.8 ? 1 : 1 - ease((u - 4.8) / 1.2);
+    const n = before.length, gap = w * 0.06, bw = (w * 0.84 - gap * (n - 1)) / n;
+    const base = h * 0.86, top = h * 0.1;
+    ctx.strokeStyle = rgba(C.muted, 0.35); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(w * 0.04, base + 0.5); ctx.lineTo(w * 0.96, base + 0.5); ctx.stroke();
+    before.forEach((b, i) => {
+      const x = w * 0.08 + i * (bw + gap);
+      const hb = (base - top) * b, ha = (base - top) * lerp(b, after[i], m);
+      // ghost of the original footprint
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = rgba(C.muted, 0.5);
+      ctx.strokeRect(x + 0.5, base - hb + 0.5, bw - 1, hb);
+      ctx.setLineDash([]);
+      ctx.fillStyle = i === 2 ? rgba(C.leaf, 0.9) : rgba(C.signal, 0.75);
+      ctx.fillRect(x, base - ha, bw, ha);
+    });
+  }
+
+  /* ---------- 3. Energy systems: waste heat flows from a data centre to homes ---------- */
+  function heat(ctx, w, h, t) {
+    // data centre
+    const dx = w * 0.06, dy = h * 0.22, dw = w * 0.22, dh = h * 0.6;
+    ctx.strokeStyle = rgba(C.text, 0.6); ctx.lineWidth = 1.2;
+    ctx.strokeRect(dx + 0.5, dy + 0.5, dw, dh);
+    for (let i = 1; i < 5; i++) {
+      const y = dy + (dh * i) / 5;
+      ctx.beginPath(); ctx.moveTo(dx + 6, y); ctx.lineTo(dx + dw - 6, y); ctx.stroke();
+      const on = hash(i + Math.floor(t * 3)) > 0.4;
+      ctx.fillStyle = on ? C.leaf : rgba(C.muted, 0.4);
+      ctx.fillRect(dx + dw - 12, y - 6, 3, 3);
+    }
+    // homes
+    const homes = [0.62, 0.77, 0.92];
+    homes.forEach((hx, i) => {
+      const x = hx * w, y = h * 0.62, s = w * 0.05;
+      ctx.strokeStyle = rgba(C.text, 0.6);
+      ctx.beginPath();
+      ctx.moveTo(x - s, y + s * 1.2); ctx.lineTo(x - s, y); ctx.lineTo(x, y - s * 0.9);
+      ctx.lineTo(x + s, y); ctx.lineTo(x + s, y + s * 1.2); ctx.closePath(); ctx.stroke();
+      const warm = 0.25 + 0.2 * Math.sin(t * 2 + i);
+      ctx.fillStyle = rgba(C.amber, warm);
+      ctx.fill();
+    });
+    // pipe
+    const path = (k) => {
+      const x0 = dx + dw, y0 = dy + dh * 0.5;
+      const x1 = w * 0.92, y1 = h * 0.9;
+      // along: out of the DC, down, then right under the homes
+      const segs = [[x0, y0], [w * 0.42, y0], [w * 0.42, y1], [x1, y1]];
+      const lens = segs.slice(1).map((p, i) => Math.hypot(p[0] - segs[i][0], p[1] - segs[i][1]));
+      let d = k * lens.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < lens.length; i++) {
+        if (d <= lens[i]) return [lerp(segs[i][0], segs[i + 1][0], d / lens[i]), lerp(segs[i][1], segs[i + 1][1], d / lens[i])];
+        d -= lens[i];
+      }
+      return segs[segs.length - 1];
+    };
+    ctx.strokeStyle = rgba(C.muted, 0.35); ctx.lineWidth = 6; ctx.lineJoin = "round";
+    ctx.beginPath();
+    for (let k = 0; k <= 1.0001; k += 0.02) { const [x, y] = path(k); k === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke();
+    homes.forEach((hx) => {
+      ctx.beginPath(); ctx.moveTo(hx * w, h * 0.9); ctx.lineTo(hx * w, h * 0.62 + w * 0.06); ctx.stroke();
+    });
+    for (let i = 0; i < 14; i++) {
+      const k = (t * 0.22 + i / 14) % 1;
+      const [x, y] = path(k);
+      ctx.fillStyle = rgba(C.amber, 0.5 + 0.5 * (1 - k));
+      ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  /* ---------- 4. ICT and AI energy: a power trace that drops after optimisation ---------- */
+  function power(ctx, w, h, t) {
+    const L = 3.2; // seconds per regime
+    const level = (s) => {
+      const ph = ((s % (2 * L)) + 2 * L) % (2 * L);
+      const hi = 0.78, lo = 0.36;
+      if (ph < L - 0.4) return hi;
+      if (ph < L) return lerp(hi, lo, ease((ph - (L - 0.4)) / 0.4));
+      if (ph < 2 * L - 0.4) return lo;
+      return lerp(lo, hi, ease((ph - (2 * L - 0.4)) / 0.4));
+    };
+    const noise = (s) => 0.05 * Math.sin(s * 23) + 0.03 * Math.sin(s * 57 + 1) + 0.02 * Math.sin(s * 131);
+    const span = 4.5;
+    const y = (s) => h * 0.9 - (h * 0.8) * clamp(level(s) + noise(s));
+    // area
+    ctx.beginPath(); ctx.moveTo(0, h * 0.9);
+    for (let x = 0; x <= w; x += 2) ctx.lineTo(x, y(t - span + (x / w) * span));
+    ctx.lineTo(w, h * 0.9); ctx.closePath();
+    ctx.fillStyle = rgba(C.amber, 0.14); ctx.fill();
+    // line
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 2) { const yy = y(t - span + (x / w) * span); x === 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 1.5; ctx.stroke();
+    // target line
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(C.leaf, 0.8); ctx.lineWidth = 1;
+    const yt = h * 0.9 - h * 0.8 * 0.36;
+    ctx.beginPath(); ctx.moveTo(0, yt); ctx.lineTo(w, yt); ctx.stroke(); ctx.setLineDash([]);
+    // live dot
+    ctx.fillStyle = C.amber;
+    ctx.beginPath(); ctx.arc(w - 2, y(t), 3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* ---------- 5. Data science: a line fits itself to the data ---------- */
+  const PTS = Array.from({ length: 22 }, (_, i) => {
+    const x = 0.06 + 0.88 * hash(i + 3);
+    return [x, clamp(0.18 + 0.62 * x + (hash(i + 40) - 0.5) * 0.28, 0.04, 0.96)];
+  });
+  function fit(ctx, w, h, t) {
+    const cyc = 5, u = t % cyc, k = Math.floor(t / cyc);
+    const m0 = lerp(-0.6, 1.4, hash(k + 5)), b0 = lerp(0.1, 0.8, hash(k + 11));
+    const m1 = 0.62, b1 = 0.18;
+    const f = 1 - Math.exp(-u * 1.6);
+    const m = lerp(m0, m1, f), b = lerp(b0, b1, f);
+    const X = (x) => x * w, Y = (y) => h - y * h;
+    // residuals
+    ctx.strokeStyle = rgba(C.amber, 0.45); ctx.lineWidth = 1;
+    PTS.forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(X(x), Y(y)); ctx.lineTo(X(x), Y(m * x + b)); ctx.stroke(); });
+    // points
+    PTS.forEach(([x, y]) => {
+      ctx.fillStyle = rgba(C.signal, 0.9);
+      ctx.beginPath(); ctx.arc(X(x), Y(y), 2.6, 0, Math.PI * 2); ctx.fill();
+    });
+    // line
+    ctx.strokeStyle = C.leaf; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(b)); ctx.lineTo(X(1), Y(m + b)); ctx.stroke();
+  }
+
+  /* ---------- 6. Review: a scan passes over a document, checking each line ---------- */
+  function review(ctx, w, h, t) {
+    const cyc = 5, u = t % cyc;
+    const dx = w * 0.2, dy = h * 0.06, dw = w * 0.5, dh = h * 0.88;
+    ctx.strokeStyle = rgba(C.text, 0.5); ctx.lineWidth = 1;
+    ctx.strokeRect(dx + 0.5, dy + 0.5, dw, dh);
+    const lines = 7, flag = 4;
+    const scanY = dy + dh * clamp(u / 3.5);
+    for (let i = 0; i < lines; i++) {
+      const y = dy + dh * (0.14 + i * 0.12);
+      const lw = dw * (0.55 + 0.3 * hash(i + 2));
+      const passed = scanY > y;
+      ctx.strokeStyle = passed && i === flag ? rgba(C.amber, 0.9) : rgba(C.muted, passed ? 0.8 : 0.45);
+      ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(dx + 10, y); ctx.lineTo(dx + 10 + lw - 20, y); ctx.stroke();
+      if (passed) {
+        const mx = dx + dw + 14;
+        if (i === flag) {
+          ctx.fillStyle = C.amber;
+          ctx.beginPath(); ctx.moveTo(mx, y - 6); ctx.lineTo(mx + 6, y + 4); ctx.lineTo(mx - 6, y + 4); ctx.closePath(); ctx.fill();
+        } else {
+          ctx.strokeStyle = C.leaf; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(mx - 4, y); ctx.lineTo(mx - 1, y + 3); ctx.lineTo(mx + 5, y - 4); ctx.stroke();
+        }
+      }
+    }
+    ctx.lineCap = "butt";
+    if (u < 3.6) {
+      const g = ctx.createLinearGradient(0, scanY - 14, 0, scanY);
+      g.addColorStop(0, rgba(C.signal, 0)); g.addColorStop(1, rgba(C.signal, 0.35));
+      ctx.fillStyle = g; ctx.fillRect(dx, scanY - 14, dw, 14);
+      ctx.strokeStyle = C.signal; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(dx - 6, scanY); ctx.lineTo(dx + dw + 6, scanY); ctx.stroke();
+    }
+  }
+
+  /* ---------- 7. Futures: a cone of possible trajectories from today ---------- */
+  function futures(ctx, w, h, t) {
+    const x0 = w * 0.12, y0 = h * 0.55, x1 = w * 0.96;
+    // the past, a single known line
+    ctx.strokeStyle = rgba(C.text, 0.8); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, h * 0.62);
+    for (let x = 0; x <= x0; x += 3) ctx.lineTo(x, h * 0.62 - (x / x0) * h * 0.07 + Math.sin(x * 0.4) * 1.5);
+    ctx.stroke();
+    // the cone
+    ctx.fillStyle = rgba(C.signal, 0.08);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, h * 0.04); ctx.lineTo(x1, h * 0.96); ctx.closePath(); ctx.fill();
+    // trajectories, redrawn as the "now" moves on
+    const cyc = 4, k = Math.floor(t / cyc), u = (t % cyc) / cyc;
+    const n = 9;
+    for (let i = 0; i < n; i++) {
+      const end = (i / (n - 1)) * 2 - 1;           // -1..1 across the cone
+      const wob = hash(i + k * 13) * 6;
+      const grow = ease(u * 1.6 - i * 0.04);
+      const vision = i === 6;
+      ctx.strokeStyle = vision ? C.leaf : rgba(C.signal, 0.45);
+      ctx.lineWidth = vision ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(x0, y0);
+      for (let s = 0; s <= grow; s += 0.02) {
+        const x = lerp(x0, x1, s);
+        const spread = (h * 0.46) * Math.pow(s, 1.2);
+        const y = y0 - end * spread + Math.sin(s * 9 + wob) * 3 * s;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (grow >= 1) {
+        ctx.fillStyle = vision ? C.leaf : rgba(C.signal, 0.7);
+        ctx.beginPath(); ctx.arc(x1, y0 - end * h * 0.46, vision ? 3.5 : 2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = C.amber;
+    ctx.beginPath(); ctx.arc(x0, y0, 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const VIZ = { branches, lifecycle, futures, heat, power, fit, review };
+
+  const items = canvases.map((c) => ({ c, ctx: c.getContext("2d"), fn: VIZ[c.dataset.viz], w: 0, h: 0, on: false }));
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const it of items) {
+      const r = it.c.getBoundingClientRect();
+      it.w = r.width; it.h = r.height;
+      it.c.width = Math.round(r.width * dpr); it.c.height = Math.round(r.height * dpr);
+      it.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+  function draw(it, t) {
+    if (!it.fn || !it.w) return;
+    it.ctx.clearRect(0, 0, it.w, it.h);
+    it.fn(it.ctx, it.w, it.h, t);
+  }
+
+  size();
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { items.forEach((it) => draw(it, 2.9)); return; }
+
+  let raf = 0, running = false;
+  const t0 = performance.now();
+  function loop(now) {
+    const t = (now - t0) / 1000;
+    let any = false;
+    for (const it of items) if (it.on) { draw(it, t); any = true; }
+    if (any && !document.hidden) raf = requestAnimationFrame(loop);
+    else running = false;
+  }
+  function kick() { if (!running) { running = true; raf = requestAnimationFrame(loop); } }
+
+  items.forEach((it) => draw(it, 0.1));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const it = items.find((i) => i.c === e.target);
+      if (it) it.on = e.isIntersecting;
+    }
+    kick();
+  });
+  items.forEach((it) => io.observe(it.c));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  window.addEventListener("resize", () => { size(); items.forEach((it) => draw(it, (performance.now() - t0) / 1000)); });
+})();

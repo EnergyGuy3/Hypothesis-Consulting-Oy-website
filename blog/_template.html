@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} | Hypothesis Consulting Oy</title>
+  <meta name="description" content="{{summary}}">
+  <meta name="theme-color" content="#0d1b1e">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:500&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="canonical" href="{{url}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{summary}}">
+  <meta property="og:image" content="https://hypothesisconsulting.fi/assets/logo-mark.png">
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Hypothesis Consulting, home">
+        <img src="../assets/logo-mark.png" alt="" width="28" height="28">
+        <span>Hypothesis Consulting</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#blog">Blog</a></li>
+          <li><a class="nav-cta" href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="post-page">
+    <article class="wrap">
+      <time datetime="{{date}}">{{date}}</time>
+      <h1>{{title}}</h1>
+      <p class="post-lede">{{summary}}</p>
+      <div class="post-body">
+{{body}}
+      </div>
+      <div class="post-share">
+        <a class="btn btn-primary" id="share" href="{{share}}" target="_blank" rel="noopener">Share on LinkedIn</a>
+{{linkedin}}        <a class="post-back" href="../index.html#blog">All posts</a>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>

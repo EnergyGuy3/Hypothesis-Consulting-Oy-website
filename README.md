@@ -1,2 +1,50 @@
-# Hypothesis-Consulting-Oy-website
-Website for Hypothesis Consulting Oy
+# Hypothesis Consulting Oy website
+
+Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and JavaScript. The page itself needs no build step; only the blog has a small Python build script.
+
+## Structure
+
+- `index.html`: all page content (hero, services, approach, about, research and media, blog, contact)
+- `css/styles.css`: design tokens and layout
+- `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
+- `js/process.js`: the project process as an animated state machine with feedback loops
+- `js/services.js`: one small canvas animation per service
+- `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
+- `js/tooling.js`: the Autonomio credit, stepping through the tools with an illustrative log line (pauses off screen, still for reduced motion)
+- `js/research.js`: filters for the research and media list, and its citation bars
+- `js/main.js`: header and footer behaviour
+- `blog/posts/*.md`: blog posts in Markdown; `blog/*.html` are generated from them
+- `tools/build_blog.py`: builds the blog; `tests/`: its unit tests
+- `assets/`: logo mark (transparent PNG) and icons, derived from `HC logo.pptx`
+
+Brand colours: leaf green `#8DC73F`, circuit green `#006231`.
+
+## Preview locally
+
+Serve the folder with any static server and open http://localhost:8000:
+
+```powershell
+python -m http.server 8000
+```
+
+## Write a blog post
+
+1. Copy `blog/posts/why-hypothesis.md` to `blog/posts/<short-name>.md` and edit the front matter (title, date as YYYY-MM-DD, summary) and the text.
+2. Build the pages and the list on the home page:
+
+```powershell
+python -m pip install -r requirements.txt
+python tools/build_blog.py
+```
+
+3. After posting on LinkedIn, put that post's address in the `linkedin:` field and build again; the page then links to the discussion. Every post also has a Share on LinkedIn button.
+
+Run the tests with `python -m pytest tests`.
+
+## Research list
+
+The research and media list in `index.html` comes from the research portfolio of 2026-11-02. Citation counts are from OpenAlex (December 2026); update them now and then, together with the bar widths (`--cites`, citations divided by those of the most cited article).
+
+## Placeholders to replace
+
+Search `index.html` for `PLACEHOLDER`: bio check.

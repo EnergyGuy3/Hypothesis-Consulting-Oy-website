@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypothesis Consulting Oy | Consulting built on evidence, not assumptions</title>
+  <meta name="description" content="Hypothesis Consulting tackles business and sustainability strategy challenges with rigorous scientific methodology and data science. Helsinki, Finland.">
+  <meta name="theme-color" content="#0d1b1e">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="canonical" href="https://hypothesisconsulting.fi/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hypothesisconsulting.fi/">
+  <meta property="og:title" content="Hypothesis Consulting Oy">
+  <meta property="og:description" content="Consulting built on evidence, not assumptions.">
+  <meta property="og:image" content="https://hypothesisconsulting.fi/assets/logo-mark.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Hypothesis Consulting, back to top">
+        <img src="assets/logo-mark.png" alt="" width="28" height="28">
+        <span>Hypothesis Consulting</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: a small network trains live on the canvas (js/network.js) -->
+    <section class="hero" id="top">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Consulting built on evidence, not assumptions.</h1>
+          <p class="lede">We take on demanding business and sustainability strategy challenges with the scientific method, data science and AI-augmented research, held to the same standards as academic work and aimed at real-world impact.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a conversation</a>
+            <a class="btn btn-quiet" href="#services">See what we do</a>
+          </div>
+        </div>
+
+        <figure class="readout" aria-label="Live readout of the network training on this page">
+          <p class="sr-only">The network beside the headline translates rules of logic into plain English, for example: (H → E), ¬E ⊢ ¬H means if the hypothesis implies the evidence and the evidence is absent, the hypothesis is false.</p>
+          <dl>
+            <div><dt>Iteration</dt><dd id="r-epoch">000</dd></div>
+            <div><dt>Training error</dt><dd id="r-loss">0.920</dd></div>
+            <div><dt>Validation error, 5-fold</dt><dd id="r-val">0.946 <small>± 0.051</small></dd></div>
+            <div><dt>Sentence decoded</dt><dd id="r-dec">0 %</dd></div>
+            <div class="energy"><dt>Energy used</dt><dd id="r-energy">0.00 kWh</dd></div>
+            <div class="energy"><dt>CO₂ emitted</dt><dd id="r-co2">0 g</dd></div>
+          </dl>
+          <figcaption>A simulated model learns on this page. Its validation error (mean of five folds, 95% interval) tracks its training error, so it learns rather than memorises, while energy use and emissions keep rising (Finnish grid, 26 g CO₂/kWh). We help you see both sides.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">What we do</h2>
+          <p>Hunches are cheap; evidence is where it gets interesting. Bring us a hard question and we bring the data, the method and a healthy dose of curiosity. Here is where we love to dig in.</p>
+        </div>
+
+        <ul class="service-list">
+          <li class="service">
+            <h3>Evidence-based strategy</h3>
+            <p>Big strategic bets deserve better than gut feeling. We turn them into testable hypotheses, run the scenarios and prune the paths that don't hold up, so you walk into the boardroom with the one that does.</p>
+            <canvas class="viz" data-viz="branches" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Sustainability and climate impact</h3>
+            <p>From raw materials to end of life, we map where your footprint really comes from and go after the cuts that matter most. Life-cycle assessments to ISO 14040/14044, and reporting that sails through an audit.</p>
+            <canvas class="viz" data-viz="lifecycle" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Futures, visions and scenarios</h3>
+            <p>What will your market, your technology or your energy system look like in 2035? Drawing on our wide mix of experience, contacts and insight, we map the plausible futures and help you build a vision that holds up in more than one of them.</p>
+            <canvas class="viz" data-viz="futures" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Energy systems</h3>
+            <p>Waste heat that warms a neighbourhood, electrification that pays for itself, flexibility that earns: we model the kilowatt-hours and the euros, so you can build with confidence.</p>
+            <canvas class="viz" data-viz="heat" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>ICT and AI energy efficiency</h3>
+            <p>Every network, data centre and AI model leaves an energy trace. We measure it, hunt down the waste and show you how far the curve can drop, without slowing anything down.</p>
+            <canvas class="viz" data-viz="power" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Data science and AI</h3>
+            <p>We fit models to your data, stress-test them until they behave, and hand them over fully documented, so the insight keeps working long after we've left.</p>
+            <canvas class="viz" data-viz="fit" aria-hidden="true"></canvas>
+          </li>
+          <li class="service">
+            <h3>Independent review and due diligence</h3>
+            <p>Before you sign, publish or invest, we read the fine print with a scientist's eye. Claims get checked, sources get traced, and red flags get raised while they're still cheap to fix.</p>
+            <canvas class="viz" data-viz="review" aria-hidden="true"></canvas>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="approach-title">How a project runs</h2>
+          <p>Our name is our method! Every engagement runs on the hypothetico-deductive method of science, with AI tools doing the heavy lifting at each step, so evidence arrives far faster than in traditional research. And it is a loop, not a line: several lines of inquiry run at once, and when the evidence says no, we rethink and go again.</p>
+        </div>
+        <div class="machine">
+          <figure class="machine-diagram" aria-hidden="true">
+            <svg id="loop" viewBox="0 0 660 620"></svg>
+          </figure>
+          <ol class="states">
+            <li data-state="0" class="active">
+              <button type="button" aria-expanded="true"><span class="state-n">1</span>Observation</button>
+              <p>Every project starts from what you already see: your data, your market, your pain points. From these particulars we reason inductively towards a question worth testing, and AI-assisted literature review shows what is already known.</p>
+            </li>
+            <li data-state="1">
+              <button type="button" aria-expanded="false"><span class="state-n">2</span>Hypothesis</button>
+              <p>We state plainly what we expect to find, so the work has a clear target and a clear way to be wrong.</p>
+            </li>
+            <li data-state="2">
+              <button type="button" aria-expanded="false"><span class="state-n">3</span>Team</button>
+              <p>For every task we hand-pick a dream team from our pool of top specialists and freelance researchers, so each question is tackled by people who know that field inside out.</p>
+            </li>
+            <li data-state="3">
+              <button type="button" aria-expanded="false"><span class="state-n">4</span>Prediction</button>
+              <p>With logic and the team&#8217;s domain knowledge, we deduce what we should observe if the hypothesis holds. Our auxiliary assumptions are written down, not hidden, and we build the software instruments to measure it all.</p>
+            </li>
+            <li data-state="4">
+              <button type="button" aria-expanded="false"><span class="state-n">5</span>Experiment</button>
+              <p>Reproducible experiments and analyses put the prediction to the test. Need more data? We go round again. Rejected? Back to the observations, remembering that an assumption may be the culprit.</p>
+            </li>
+            <li data-state="5">
+              <button type="button" aria-expanded="false"><span class="state-n">6</span>Decision</button>
+              <p>Corroborated and tested further, the result becomes a short, defensible recommendation with the numbers and verified citations behind it, ready for your board, your customers or a journal.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="tooling">
+          <div class="stamp stamp-autonomio" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="ring4" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+              <circle cx="60" cy="60" r="57" class="stamp-edge"/>
+              <circle cx="60" cy="60" r="37" class="stamp-inner"/>
+              <text class="stamp-ring"><textPath href="#ring4" startOffset="0" textLength="284" lengthAdjust="spacing">AUTONOMIO &#8226; NON-PROFIT AI LAB &#8226; FINLAND &#8226;</textPath></text>
+            </svg>
+            <span class="stamp-big">Augmented</span>
+            <span class="stamp-small">since 2014</span>
+          </div>
+          <div class="tooling-body">
+            <!-- Autonomio's logo is its wordmark, set in Finlandica as on autonom.io -->
+            <a class="autonomio-mark" href="https://autonom.io" aria-label="Autonomio">AUTONOMIO</a>
+            <p class="tooling-lede">Our research workflow runs on open-source tools from Autonomio, a non-profit AI research laboratory in Finland founded in 2014. They are built to run on an ordinary laptop, so rigorous analysis does not need a data centre.</p>
+            <ul class="tools">
+              <li data-tool="0"><a href="https://github.com/autonomio/talos"><b>Talos</b><span>hyperparameter experiments for deep learning</span></a></li>
+              <li data-tool="1"><a href="https://github.com/autonomio/Milfoil"><b>Milfoil</b><span>multi-solver evidence profiles for claims</span></a></li>
+              <li data-tool="2"><a href="https://github.com/autonomio/canary"><b>Canary</b><span>cited research and repeatable revisions</span></a></li>
+              <li data-tool="3"><a href="https://github.com/autonomio/poise"><b>Poise</b><span>self-hosted workspaces for every researcher</span></a></li>
+              <li data-tool="4"><a href="https://github.com/autonomio/resolvent"><b>Resolvent</b><span>a governed world model of findings and open questions</span></a></li>
+              <li data-tool="5"><a href="https://github.com/autonomio/galley"><b>Galley</b><span>a calm Markdown writing surface</span></a></li>
+            </ul>
+            <p class="tool-log" aria-hidden="true"><span class="tool-log-name">talos</span><span class="tool-log-text"></span><span class="tool-log-caret"></span></p>
+            <p class="tooling-links"><a href="https://autonom.io">autonom.io</a><a href="https://github.com/autonomio">github.com/autonomio</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTTO: a popular paraphrase of Kant, not a verbatim quotation, so it is credited "after Kant".
+         The animation (js/motto.js) is an illustration, not a real model. -->
+    <section class="motto" aria-label="Our motto">
+      <div class="wrap motto-inner">
+        <figure class="motto-quote">
+          <blockquote><p>Do the right thing because it is right.</p></blockquote>
+          <figcaption>Our motto, after Immanuel Kant&#8217;s ethics of duty</figcaption>
+        </figure>
+        <figure class="kant" aria-label="Animation: a portrait of Immanuel Kant emerges from noise while a classifier identifies him">
+          <canvas id="kant" width="480" height="480" aria-hidden="true"></canvas>
+          <div class="kant-panel" aria-hidden="true">
+            <p id="kant-step">Denoising: step 0 of 50</p>
+            <ol class="classifier">
+              <li data-k="kant"><span>Immanuel Kant</span><b>0%</b><i></i></li>
+              <li data-k="newton"><span>Isaac Newton</span><b>0%</b><i></i></li>
+              <li data-k="voltaire"><span>Voltaire</span><b>0%</b><i></i></li>
+              <li data-k="smith"><span>Adam Smith</span><b>0%</b><i></i></li>
+            </ol>
+          </div>
+          <figcaption>An illustration of generative AI: the portrait is denoised step by step while a classifier grows more certain who it shows.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div class="person">
+          <img class="portrait" src="assets/matti.jpg" alt="Matti Pärssinen in his doctoral hat" width="720" height="720" loading="lazy">
+          <p class="person-name">Dr Matti Pärssinen</p>
+          <p class="person-role">Principal Investigator</p>
+          <a class="person-link" href="https://www.linkedin.com/company/hypothesis-consulting/">Hypothesis Consulting on LinkedIn</a>
+        </div>
+        <div class="about-copy">
+          <h2 id="about-title">Research rigour, consulting pace</h2>
+          <p>Hypothesis Consulting was founded in Helsinki in 2023 on a simple idea: consulting should be built on evidence, not assumptions. Our team are scientific researchers in strategy, ICT, sustainability, energy systems and data science, backed by a broad network of industry experts. That gives you analytical depth and practical relevance in the same project, delivered at the pace that AI-augmented research now makes possible.</p>
+          <p>Dr Matti Pärssinen leads the work as Principal Investigator. He holds a Doctor of Science (D.Sc.) degree from Aalto University, where he has also been awarded the title of Docent in energy-efficient ICT and works as a Visiting Scholar at Aalto University&#8217;s School of Electrical Engineering, in the Department of Information and Communications Engineering. He is also completing a PhD in software engineering at LUT University on the energy efficiency of specialised machine-learning and deep-learning models, and holds an Aalto Full MBA, so he speaks both engineering and business.</p>
+          <ul class="stamps" aria-label="Credentials">
+            <li class="stamp stamp-text">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="ring0" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
+                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
+                <text class="stamp-ring"><textPath href="#ring0" startOffset="0" textLength="284" lengthAdjust="spacing">AALTO UNIVERSITY &#8226; DOCTOR OF SCIENCE &#8226;</textPath></text>
+              </svg>
+              <span class="stamp-big">D.Sc.</span>
+              <span class="stamp-small">Doctor of Science, Aalto</span>
+            </li>
+            <li class="stamp stamp-leaf">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="ring1" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
+                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
+                <text class="stamp-ring"><textPath href="#ring1" startOffset="0" textLength="284" lengthAdjust="spacing">AALTO UNIVERSITY &#8226; ELECTRICAL ENGINEERING &#8226;</textPath></text>
+              </svg>
+              <span class="stamp-big">Docent</span>
+              <span class="stamp-small">Energy-efficient ICT</span>
+            </li>
+            <li class="stamp stamp-signal">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="ring2" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
+                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
+                <text class="stamp-ring"><textPath href="#ring2" startOffset="0" textLength="284" lengthAdjust="spacing">LUT UNIVERSITY &#8226; SOFTWARE ENGINEERING &#8226; DOCTORAL &#8226;</textPath></text>
+              </svg>
+              <span class="stamp-big">PhD</span>
+              <span class="stamp-small">Energy of ML/DL models</span>
+            </li>
+            <li class="stamp stamp-amber">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="ring3" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
+                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
+                <text class="stamp-ring"><textPath href="#ring3" startOffset="0" textLength="284" lengthAdjust="spacing">AALTO UNIVERSITY &#8226; FULL MBA &#8226; STRATEGY &amp; BUSINESS &#8226;</textPath></text>
+              </svg>
+              <span class="stamp-big">MBA</span>
+              <span class="stamp-small">Aalto Full MBA</span>
+            </li>
+          </ul>
+          <ul class="principles" aria-label="Working principles">
+            <li>Methods stated before results</li>
+            <li>Every number traceable to a source</li>
+            <li>Uncertainty reported, not hidden</li>
+            <li>Code and data you can keep and rerun</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH AND MEDIA (from Matti's research portfolio, 2026-11-02; citation counts from OpenAlex) -->
+    <section class="section research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="research-title">Research and media</h2>
+          <p>We practise what we preach. Our principal investigator's peer-reviewed work on data centres, networks and the hidden footprint of digital services is cited across the field and has made headlines well beyond it.</p>
+        </div>
+
+        <dl class="research-stats">
+          <div><dt>Peer-reviewed articles</dt><dd>11</dd></div>
+          <div><dt>Citations, OpenAlex, December 2026</dt><dd data-count="1065">1,065</dd></div>
+          <div><dt>Doctoral researchers advised</dt><dd>7</dd></div>
+          <div><dt>Open access</dt><dd>100%</dd></div>
+        </dl>
+
+        <div class="pub-filters" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="article" aria-pressed="false">Articles</button>
+          <button type="button" data-filter="media" aria-pressed="false">In the media</button>
+          <button type="button" data-filter="talk" aria-pressed="false">Talks and podcasts</button>
+          <button type="button" data-filter="thesis" aria-pressed="false">Theses</button>
+        </div>
+
+        <ol class="pubs">
+          <li class="pub" data-kind="article" style="--cites: 0.022">
+            <span class="pub-year">2025</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.ijepes.2024.110390">Mobile base station site as a virtual power plant for grid stability</a>
+            <p class="pub-meta">Laimio, Keski-Heikkilä, <b>Pärssinen</b>, Lahti, Salmela, Volkov et al. International Journal of Electrical Power &amp; Energy Systems 164</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">8 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.094">
+            <span class="pub-year">2024</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.rser.2024.114619">Potential of solar photovoltaics and waste heat utilization in cold climate data centers. Case study: Finland and northern Japan</a>
+            <p class="pub-meta">Hyvönen, Mori, Saunavaara, Hiltunen, <b>Pärssinen</b>, Syri. Renewable and Sustainable Energy Reviews 201</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">34 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.014">
+            <span class="pub-year">2024</span>
+            <div><a class="pub-title" href="https://doi.org/10.1145/3727200.3727216">Understanding and mitigating webpage data bloat: causes and preventive measures</a>
+            <p class="pub-meta">Saarinen, Farooqi, <b>Pärssinen</b>, Manner. ACM SIGEnergy Energy Informatics Review</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">5 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.083">
+            <span class="pub-year">2023</span>
+            <div><a class="pub-title" href="https://doi.org/10.1109/ACCESS.2023.3234192">Base station energy use in dense urban and suburban areas</a>
+            <p class="pub-meta">Huttunen, <b>Pärssinen</b>, Heikkilä, Salmela, Manner, Pongrácz. IEEE Access 11</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">30 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.006">
+            <span class="pub-year">2021</span>
+            <div><a class="pub-title" href="https://doi.org/10.12691/ajeid-9-1-4">Probabilistic programming method for time-series forecasting of COVID-19 cases based on empirical data</a>
+            <p class="pub-meta"><b>Pärssinen</b>, Sillanpää, Kotila. American Journal of Epidemiology and Infectious Disease 9(1)</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">2 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.025">
+            <span class="pub-year">2019</span>
+            <div><a class="pub-title" href="https://doi.org/10.1145/3308558.3313601">Nameles: an intelligent system for real-time filtering of invalid ad traffic</a>
+            <p class="pub-meta">Pastor, <b>Pärssinen</b>, Callejo, Vallina, Cuevas, Cuevas, Azcorra et al. The World Wide Web Conference (ACM)</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">9 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.312">
+            <span class="pub-year">2018</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.scs.2018.10.023">Waste heat from data centers: an investment analysis</a>
+            <p class="pub-meta"><b>Pärssinen</b>, Wahlroos, Manner, Syri. Sustainable Cities and Society 44</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">113 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.254">
+            <span class="pub-year">2018</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.eiar.2018.08.004">Environmental impact assessment of online advertising</a>
+            <p class="pub-meta"><b>Pärssinen</b>, Kotila, Cuevas, Phansalkar, Manner. Environmental Impact Assessment Review 73</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">92 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.251">
+            <span class="pub-year">2018</span>
+            <div><a class="pub-title" href="https://doi.org/10.1109/ACCESS.2018.2872694">Is blockchain ready to revolutionize online advertising?</a>
+            <p class="pub-meta"><b>Pärssinen</b>, Kotila, Cuevas, Phansalkar, Manner. IEEE Access 6</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">91 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 0.881">
+            <span class="pub-year">2018</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.rser.2017.10.058">Future views on waste heat utilization: case of data centers in Northern Europe</a>
+            <p class="pub-meta">Wahlroos, <b>Pärssinen</b>, Rinne, Syri, Manner. Renewable and Sustainable Energy Reviews 82</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">319 citations</span>
+          </li>
+          <li class="pub" data-kind="article" style="--cites: 1">
+            <span class="pub-year">2017</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.energy.2017.08.078">Utilizing data center waste heat in district heating: impacts on energy efficiency and prospects for low-temperature district heating networks</a>
+            <p class="pub-meta">Wahlroos, <b>Pärssinen</b>, Rinne, Syri, Manner. Energy 140</p></div>
+            <span class="pub-cites" title="Citations in OpenAlex">362 citations</span>
+          </li>
+
+          <li class="pub" data-kind="media">
+            <span class="pub-year">WSJ</span>
+            <div><span class="pub-title">Ads often run on websites that come with high carbon emissions but low returns, study finds</span>
+            <p class="pub-meta">The Wall Street Journal</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">WSJ</span>
+            <div><span class="pub-title">Digital advertising companies look to reduce the industry's carbon footprint</span>
+            <p class="pub-meta">The Wall Street Journal</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">Bloomberg</span>
+            <div><span class="pub-title">Startups aim to curb emissions of the Super Bowl ad blitz</span>
+            <p class="pub-meta">Bloomberg</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">BI</span>
+            <div><span class="pub-title">Making net zero possible: the hidden impact of digital ads</span>
+            <p class="pub-meta">Business Insider</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">HS</span>
+            <div><span class="pub-title" lang="fi">Mikä on verkkovideon katselemisen hiilijalanjälki? HS selvitti</span>
+            <p class="pub-meta">Helsingin Sanomat: what is the carbon footprint of watching online video?</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">HS</span>
+            <div><span class="pub-title" lang="fi">Moni lupaava keksintö on paljastunut kohtalokkaaksi virheeksi</span>
+            <p class="pub-meta">Helsingin Sanomat: many promising inventions have turned out to be fatal mistakes</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">HBL</span>
+            <div><span class="pub-title" lang="sv">Datacenter ska varken fruktas eller hyllas</span>
+            <p class="pub-meta">Hufvudstadsbladet: data centres should be neither feared nor celebrated</p></div>
+          </li>
+          <li class="pub" data-kind="media">
+            <span class="pub-year">2019</span>
+            <div><span class="pub-title" lang="fi">Tie tohtoriksi</span>
+            <p class="pub-meta">Tek magazine 04/2019: the road to a doctorate</p></div>
+          </li>
+
+          <li class="pub" data-kind="talk">
+            <span class="pub-year">2026</span>
+            <div><span class="pub-title">The role of solar energy in Finland's energy system</span>
+            <p class="pub-meta">Panel discussion, RealSolar project, Helsinki, 2026-10-29</p></div>
+          </li>
+          <li class="pub" data-kind="talk">
+            <span class="pub-year">2024</span>
+            <div><span class="pub-title" lang="fi">Vastuulliset digikampanjat: tehokkuuden uusi standardi</span>
+            <p class="pub-meta">Marketing Finland Academy, 2024-10-23: responsible digital campaigns as the new standard of effectiveness</p></div>
+          </li>
+          <li class="pub" data-kind="talk">
+            <span class="pub-year">Keynote</span>
+            <div><span class="pub-title">Data centre sustainability</span>
+            <p class="pub-meta">TiVi data centre seminar and the Finnish Data Center Forum sustainability seminar</p></div>
+          </li>
+          <li class="pub" data-kind="talk">
+            <span class="pub-year">Policy</span>
+            <div><span class="pub-title">Climate and environmental strategy for the ICT sector</span>
+            <p class="pub-meta">Working groups for the Finnish Government's ICT climate and environmental strategy</p></div>
+          </li>
+          <li class="pub" data-kind="talk">
+            <span class="pub-year">Podcast</span>
+            <div><span class="pub-title">Sustainability in ICT</span>
+            <p class="pub-meta">Avalon marketing podcast; SomeCast, "Tapaus ilmastonmuutos" series</p></div>
+          </li>
+
+          <li class="pub" data-kind="thesis">
+            <span class="pub-year">2019</span>
+            <div><span class="pub-title">Towards sustainable data centers and ICT services</span>
+            <p class="pub-meta">Doctoral dissertation (D.Sc.), Aalto University School of Electrical Engineering, 188 pages</p></div>
+          </li>
+          <li class="pub" data-kind="thesis">
+            <span class="pub-year">2016</span>
+            <div><span class="pub-title">Analysis and forming of energy efficient and GreenIT metrics framework for Sonera Helsinki Data Center</span>
+            <p class="pub-meta">M.Sc. thesis, Aalto University School of Electrical Engineering</p></div>
+          </li>
+          <li class="pub" data-kind="thesis">
+            <span class="pub-year">2008</span>
+            <div><span class="pub-title">Internationalization process for a small Finnish software company</span>
+            <p class="pub-meta">MBA thesis, Helsinki University of Technology</p></div>
+          </li>
+        </ol>
+        <p class="pub-note">Citation counts from <a href="https://openalex.org">OpenAlex</a>, December 2026. Bars show citations relative to the most cited article.</p>
+      </div>
+    </section>
+
+    <!-- BLOG: the list between the markers is written by tools/build_blog.py -->
+    <section class="section blog" id="blog" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="blog-title">Blog</h2>
+          <p>Short thoughts on energy, AI and evidence, each shared on LinkedIn for the conversation.</p>
+        </div>
+        <ol class="posts">
+<!-- BLOG:START -->
+          <li class="post-card"><a href="blog/why-hypothesis.html"><time datetime="2026-12-16">2026-12-16</time><h3>Why a consultancy called Hypothesis</h3><p>A hunch is where a project starts, not where it ends. Here is why we named the company after the first step of the scientific method.</p></a></li>
+<!-- BLOG:END -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <h2 id="contact-title">Have a question worth testing?</h2>
+        <p>Tell us what you are trying to decide, and we will suggest how to find out.</p>
+        <a class="btn btn-primary" href="mailto:matti.a.parssinen@aalto.fi">matti.a.parssinen@aalto.fi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Hypothesis Consulting Oy, Helsinki. Augmented by <a href="https://autonom.io">Autonomio</a> tooling.</p>
+      <p>The animation on this page stops when you scroll past it.</p>
+      <p>&copy; <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="js/network.js" defer></script>
+  <script src="js/process.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/motto.js" defer></script>
+  <script src="js/tooling.js" defer></script>
+  <script src="js/research.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
