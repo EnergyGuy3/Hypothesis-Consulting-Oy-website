@@ -1,23 +1,24 @@
 # Publishing on hypothesisconsulting.fi
 
-The site is static, so GitHub Pages can host it for free. The repository already holds
-what Pages needs: `CNAME` (hypothesisconsulting.fi), `.nojekyll`, `robots.txt` and
-`sitemap.xml`. Canonical and Open Graph addresses point at https://hypothesisconsulting.fi/.
+The site is static, so GitHub Pages hosts it for free from the public repository. It is live now at
+https://energyguy3.github.io/Hypothesis-Consulting-Oy-website/. The repository holds `.nojekyll`,
+`robots.txt` and `sitemap.xml`; canonical and Open Graph addresses already point at
+https://hypothesisconsulting.fi/.
+
+There is deliberately no `CNAME` file yet: with one, the github.io address would redirect to
+hypothesisconsulting.fi, which does not work until the DNS records below are in place.
 
 Sources: GitHub Docs, [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 and [Verifying your custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
 
 ## 1. Turn on GitHub Pages
 
-The repository is private. Pages for a private repository needs a paid GitHub plan
-(Pro or above); on the free plan, make the repository public first.
-
-1. Merge the work into `main`.
+1. Pages is already on: branch `main`, folder `/ (root)`.
 2. GitHub, Settings of your account, Pages: add and verify `hypothesisconsulting.fi`.
    GitHub shows a TXT record to add at the registrar (step 2). Verifying first stops
    anyone else from claiming the domain on GitHub.
-3. Repository, Settings, Pages: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
-   Custom domain: `hypothesisconsulting.fi`. Tick "Enforce HTTPS" once the certificate is ready
+3. After the DNS records in step 2 work: Repository, Settings, Pages, Custom domain:
+   `hypothesisconsulting.fi`, Save. GitHub then commits a `CNAME` file to `main`. Tick "Enforce HTTPS" once the certificate is ready
    (this can take up to an hour after the DNS records work).
 
 ## 2. DNS records for hypothesisconsulting.fi
