@@ -157,20 +157,26 @@ nav a:hover { color: var(--text); }
   gap: clamp(2rem, 5vw, 5rem); align-items: center;
 }
 .machine-diagram { margin: 0; }
-#loop { width: 100%; max-width: 36rem; overflow: visible; }
+#loop { width: 100%; max-width: 40rem; overflow: visible; }
 #loop .edge { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke .3s; }
 #loop .edge.loop { stroke-dasharray: 5 6; stroke: color-mix(in srgb, var(--amber) 45%, var(--line)); }
 #loop .edge.hot { stroke: var(--leaf); }
 #loop .edge.loop.hot { stroke: var(--amber); }
 #loop .arrow-head { fill: var(--muted); }
 #loop .arrow-head.loop { fill: var(--amber); }
+#loop .arrow-head.good { fill: var(--leaf); }
+#loop .edge.good { stroke-dasharray: 5 6; stroke: color-mix(in srgb, var(--leaf) 45%, var(--line)); }
+#loop .edge.good.hot { stroke: var(--leaf); }
+#loop .edge.aux { stroke-dasharray: 2 5; stroke: var(--muted); }
+#loop .node.aux .disc { fill: none; stroke: var(--muted); stroke-dasharray: 3 4; }
+#loop .node-aux { fill: var(--muted); font-family: var(--sans); font-size: 14px; text-anchor: middle; }
 #loop .edge-label { fill: var(--muted); font-family: var(--sans); font-size: 17px; }
 #loop .node { cursor: pointer; }
 #loop .halo { fill: none; stroke: var(--leaf); stroke-width: 1.5; opacity: 0; transition: opacity .4s; }
 #loop .disc { fill: var(--night); stroke: var(--signal); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
 #loop .node:hover .disc { stroke: var(--leaf); }
 #loop .node-n { fill: var(--muted); font-family: var(--mono); font-size: 15px; text-anchor: middle; }
-#loop .node-name { fill: var(--text); font-family: var(--sans); font-weight: 600; font-size: 19px; text-anchor: middle; }
+#loop .node-name { fill: var(--text); font-family: var(--sans); font-weight: 600; font-size: 17px; text-anchor: middle; }
 #loop .node.active .disc { fill: var(--leaf); stroke: var(--leaf); }
 #loop .node.active .halo { opacity: 0.6; }
 #loop .node.active .node-name, #loop .node.active .node-n { fill: var(--night); }
