@@ -239,8 +239,19 @@ nav a:hover { color: var(--text); }
 
 /* Tooling note under the approach steps */
 .tooling {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.75rem;
   border-top: 1px solid var(--line);
-  color: var(--muted); max-width: 44rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem;
+  color: var(--muted);
 }
+.tooling p { max-width: 38rem; }
+.autonomio-mark {
+  font-family: "Finlandica", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500; font-size: 1.35rem; letter-spacing: 0.35em;
+  color: #9fb7d9; text-decoration: none;
+  padding: 0.7rem 0.75rem 0.7rem 1.1rem;
+  border: 1px solid var(--line); border-radius: 0.4rem;
+  transition: border-color .2s;
+}
+.autonomio-mark:hover { border-color: #9fb7d9; }
 .site-footer a { color: var(--text); }
