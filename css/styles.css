@@ -270,6 +270,12 @@ nav a:hover { color: var(--text); }
   .readout dl { grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.9rem 2rem; }
   .readout figcaption { margin-left: 0; text-align: left; }
 }
+/* Phones in landscape: the screen is too short for 52% of its height to hold
+   the network, so give the network a fixed band and a smaller headline. */
+@media (max-width: 1199px) and (orientation: landscape) and (max-height: 540px) {
+  .hero-copy { margin-top: max(52svh, 19rem); }
+  .hero h1 { font-size: clamp(2.2rem, 1.2rem + 3vw, 3.2rem); }
+}
 @media (max-width: 860px) {
   .section-head, .service, .about-inner { grid-template-columns: 1fr; }
   .portrait { width: 9rem; font-size: 1.75rem; }

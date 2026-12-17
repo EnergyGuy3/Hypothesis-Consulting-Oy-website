@@ -140,13 +140,18 @@
     const gap = small ? 16 : 26;
     const xIn = left + fw + gap;
     const xOut = right - sw - gap;
-    G = { gap, wide, small, mid, fF, fS, sw, lineH, wrapped, xIn, xOut, gIn: Math.max(fF * 2.2, 30) };
+    // The input and output layers have five neurons each; on short screens
+    // (phones in landscape) squeeze their spacing so they stay inside the
+    // band between the menu and the headline instead of spilling over them.
+    const band = Math.max(0, bottom - top);
+    const gIn = Math.max(14, Math.min(Math.max(fF * 2.2, 30), (band - fF * 2) / 4));
+    G = { gap, wide, small, mid, fF, fS, sw, lineH, wrapped, xIn, xOut, gIn };
 
     const sizes = wide ? [5, 9, 13, 16, 13, 9, 5] : small ? [5, 7, 9, 7, 5] : [5, 8, 12, 14, 12, 8, 5];
     const maxN = Math.max(...sizes);
     // Keep the network roughly as tall as it is wide, so it does not look squeezed.
     const span = Math.min(bottom - top, (xOut - xIn) * (small ? 1.6 : 1.25));
-    const gOut = Math.max(lineH, 22);
+    const gOut = Math.max(14, Math.min(Math.max(lineH, 22), band / 4));
     seed = 20261216;
     layers = sizes.map((n, li) => {
       const x = xIn + (xOut - xIn) * (li / (sizes.length - 1));
