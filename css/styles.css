@@ -515,3 +515,57 @@ a.pub-title:hover { text-decoration-color: var(--leaf); }
 .post-body code { font-family: var(--mono); font-size: 0.9em; }
 .post-share { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .post-back { color: var(--muted); }
+
+/* ---------- Section labels: the small line above each heading repeats the
+   menu label, so the reader sees which menu item they landed on ---------- */
+.eyebrow {
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--leaf); margin-bottom: 0.9rem;
+}
+nav a[aria-current="page"] { color: var(--text); }
+
+/* Footer: company details on every page */
+.site-footer .is-placeholder { color: var(--amber); }
+
+/* ---------- About page ---------- */
+.page-intro { padding: clamp(8rem, 16vw, 11rem) 0 clamp(4rem, 8vw, 6rem); }
+.page-intro h1 { font-size: var(--step-4); letter-spacing: -0.045em; line-height: 0.98; max-width: 16ch; }
+.page-intro .lede { max-width: 38rem; }
+
+.people {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.people-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.profile { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.profile-photo {
+  width: min(100%, 11rem); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+  border: 1px solid var(--line); margin-bottom: 1.25rem;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #1d3a3e, var(--night-2));
+  font-size: 2.5rem; font-weight: 600; color: var(--muted);
+}
+.profile h3.person-name { font-size: var(--step-1); line-height: 1.2; }
+.profile-bio { margin-top: 0.8rem; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+/* Placeholders stay visibly unfinished until the real people are added */
+.profile.is-placeholder .profile-photo { border-style: dashed; border-color: var(--amber); color: var(--amber); }
+.profile.is-placeholder .person-role,
+.facts .is-placeholder { color: var(--amber); }
+
+.facts {
+  margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+.facts div { padding-block: 1rem; border-top: 1px solid var(--line); }
+.facts dt { font-size: 0.85rem; color: var(--muted); }
+.facts dd { margin: 0.25rem 0 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .people-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .people, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .people, .people-4, .facts { grid-template-columns: 1fr; }
+  .profile-photo { width: 8rem; }
+}
