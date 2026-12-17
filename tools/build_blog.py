@@ -13,7 +13,7 @@ Running ``python tools/build_blog.py`` from the repository root writes
 ``blog/<slug>.html`` for every post (the slug is the file name) and rewrites
 the post list in ``index.html`` between the ``BLOG:START`` and ``BLOG:END``
 markers, newest first. It also writes ``sitemap.xml`` for the home page and
-every post, using the site's address in ``SITE_URL``.
+every other page and post, using the site's address in ``SITE_URL``.
 """
 
 from __future__ import annotations
@@ -33,6 +33,8 @@ TEMPLATE = ROOT / "blog" / "_template.html"
 INDEX = ROOT / "index.html"
 SITE_URL = "https://hypothesisconsulting.fi"
 SITEMAP = ROOT / "sitemap.xml"
+# Other top-level pages listed in the sitemap after the home page
+EXTRA_PAGES = ("about.html", "privacy.html", "invoicing.html")
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 REQUIRED = ("title", "date", "summary")
 
@@ -129,7 +131,8 @@ def render_sitemap(posts: list[Post], today: dt.date) -> str:
     str
         The sitemap document.
     """
-    entries = [(f"{SITE_URL}/", today)] + [(post_url(p), p.date) for p in posts]
+    pages = [(f"{SITE_URL}/{name}", today) for name in EXTRA_PAGES]
+    entries = [(f"{SITE_URL}/", today)] + pages + [(post_url(p), p.date) for p in posts]
     urls = "\n".join(
         f"  <url><loc>{html.escape(loc)}</loc><lastmod>{d.isoformat()}</lastmod></url>"
         for loc, d in entries

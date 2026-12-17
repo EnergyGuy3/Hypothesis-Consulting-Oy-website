@@ -28,12 +28,13 @@
         <span>Hypothesis Consulting</span>
       </a>
       <nav aria-label="Main">
-        <ul>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+        <ul id="menu">
           <li><a href="#services">Services</a></li>
           <li><a href="#approach">Approach</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#research">Research</a></li>
+          <li><a href="#research">Research &amp; media</a></li>
           <li><a href="#blog">Blog</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a class="nav-cta" href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -73,7 +74,10 @@
     <section class="section services" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="services-title">What we do</h2>
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 id="services-title">What we do</h2>
+          </div>
           <p>Hunches are cheap; evidence is where it gets interesting. Bring us a hard question and we bring the data, the method and a healthy dose of curiosity. Here is where we love to dig in.</p>
         </div>
 
@@ -131,7 +135,10 @@
     <section class="section approach" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="approach-title">How a project runs</h2>
+          <div>
+            <p class="eyebrow">Approach</p>
+            <h2 id="approach-title">How a project runs</h2>
+          </div>
           <p>Our name is our method! Every engagement runs on the hypothetico-deductive method of science, with AI tools doing the heavy lifting at each step, so evidence arrives far faster than in traditional research. And it is a loop, not a line: several lines of inquiry run at once, and when the evidence says no, we rethink and go again.</p>
         </div>
         <div class="machine">
@@ -223,63 +230,14 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="wrap about-inner">
         <div class="person">
-          <img class="portrait" src="assets/matti.jpg" alt="Matti Pärssinen in his doctoral hat" width="720" height="720" loading="lazy">
-          <p class="person-name">Dr Matti Pärssinen</p>
+          <img class="portrait" src="assets/matti-valve.jpg" alt="Matti Pärssinen" width="440" height="440" loading="lazy">
+          <p class="person-name">Matti Pärssinen</p>
           <p class="person-role">Principal Investigator</p>
-          <a class="person-link" href="https://www.linkedin.com/company/hypothesis-consulting/">Hypothesis Consulting on LinkedIn</a>
         </div>
         <div class="about-copy">
           <h2 id="about-title">Research rigour, consulting pace</h2>
           <p>Hypothesis Consulting was founded in Helsinki in 2023 on a simple idea: consulting should be built on evidence, not assumptions. Our team are scientific researchers in strategy, ICT, sustainability, energy systems and data science, backed by a broad network of industry experts. That gives you analytical depth and practical relevance in the same project, delivered at the pace that AI-augmented research now makes possible.</p>
-          <p>Dr Matti Pärssinen leads the work as Principal Investigator. He holds a Doctor of Science (D.Sc.) degree from Aalto University, where he has also been awarded the title of Docent in energy-efficient ICT and works as a Visiting Scholar at Aalto University&#8217;s School of Electrical Engineering, in the Department of Information and Communications Engineering. He is also completing a PhD in software engineering at LUT University on the energy efficiency of specialised machine-learning and deep-learning models, and holds an Aalto Full MBA, so he speaks both engineering and business.</p>
-          <ul class="stamps" aria-label="Credentials">
-            <li class="stamp stamp-text">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <defs><path id="ring0" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
-                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
-                <text class="stamp-ring"><textPath href="#ring0" startOffset="0" textLength="284" lengthAdjust="spacing">AALTO UNIVERSITY &#8226; DOCTOR OF SCIENCE &#8226;</textPath></text>
-              </svg>
-              <span class="stamp-big">D.Sc.</span>
-              <span class="stamp-small">Doctor of Science, Aalto</span>
-            </li>
-            <li class="stamp stamp-leaf">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <defs><path id="ring1" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
-                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
-                <text class="stamp-ring"><textPath href="#ring1" startOffset="0" textLength="284" lengthAdjust="spacing">AALTO UNIVERSITY &#8226; ELECTRICAL ENGINEERING &#8226;</textPath></text>
-              </svg>
-              <span class="stamp-big">Docent</span>
-              <span class="stamp-small">Energy-efficient ICT</span>
-            </li>
-            <li class="stamp stamp-signal">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <defs><path id="ring2" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
-                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
-                <text class="stamp-ring"><textPath href="#ring2" startOffset="0" textLength="284" lengthAdjust="spacing">LUT UNIVERSITY &#8226; SOFTWARE ENGINEERING &#8226; DOCTORAL &#8226;</textPath></text>
-              </svg>
-              <span class="stamp-big">PhD</span>
-              <span class="stamp-small">Energy of ML/DL models</span>
-            </li>
-            <li class="stamp stamp-amber">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <defs><path id="ring3" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-                <circle cx="60" cy="60" r="57" class="stamp-edge"/>
-                <circle cx="60" cy="60" r="37" class="stamp-inner"/>
-                <text class="stamp-ring"><textPath href="#ring3" startOffset="0" textLength="284" lengthAdjust="spacing">AALTO UNIVERSITY &#8226; FULL MBA &#8226; STRATEGY &amp; BUSINESS &#8226;</textPath></text>
-              </svg>
-              <span class="stamp-big">MBA</span>
-              <span class="stamp-small">Aalto Full MBA</span>
-            </li>
-          </ul>
-          <ul class="principles" aria-label="Working principles">
-            <li>Methods stated before results</li>
-            <li>Every number traceable to a source</li>
-            <li>Uncertainty reported, not hidden</li>
-            <li>Code and data you can keep and rerun</li>
-          </ul>
+          <a class="btn btn-quiet about-more" href="about.html">Meet the team and board</a>
         </div>
       </div>
     </section>
@@ -288,7 +246,7 @@
     <section class="section research" id="research" aria-labelledby="research-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="research-title">Research and media</h2>
+          <h2 id="research-title">Research &amp; media</h2>
           <p>We practise what we preach. Our principal investigator's peer-reviewed work on data centres, networks and the hidden footprint of digital services is cited across the field and has made headlines well beyond it.</p>
         </div>
 
@@ -498,10 +456,57 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>Hypothesis Consulting Oy, Helsinki. Augmented by <a href="https://autonom.io">Autonomio</a> tooling.</p>
-      <p>The animation on this page stops when you scroll past it.</p>
-      <p>&copy; <span id="year">2026</span></p>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-mark.png" alt="" width="28" height="28">
+          <span>Hypothesis Consulting</span>
+        </a>
+        <p>Consulting built on evidence, not assumptions.</p>
+        <a class="footer-social" href="https://www.linkedin.com/company/hypothesis-consulting/" aria-label="Hypothesis Consulting on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><text x="12" y="16.2" text-anchor="middle">in</text></svg>
+          <span>Follow us on LinkedIn</span>
+        </a>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#research">Research &amp; media</a></li>
+          <li><a href="#blog">Blog</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="about.html#team">Core team</a></li>
+          <li><a href="about.html#board">Board &amp; advisors</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Documents">
+        <h2>Documents</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="invoicing.html">Invoicing details</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col" id="footer-company">
+        <h2>Company details</h2>
+        <address>
+          Hypothesis Consulting Oy<br>
+          Business ID 3249977-4<br>
+          Fredikanterassi 7 C 145<br>
+          00520 Helsinki, Finland<br>
+          <a href="mailto:matti.a.parssinen@aalto.fi">matti.a.parssinen@aalto.fi</a>
+        </address>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>&copy; <span id="year">2026</span> Hypothesis Consulting Oy. All rights reserved.</p>
+      <p>The animation on this page stops when you scroll past it. Augmented by <a href="https://autonom.io">Autonomio</a> tooling.</p>
     </div>
   </footer>
 
