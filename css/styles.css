@@ -587,7 +587,7 @@ nav a[aria-current="page"] { color: var(--text); }
 /* ---------- About page ---------- */
 .page-intro { padding: clamp(8rem, 16vw, 11rem) 0 clamp(4rem, 8vw, 6rem); }
 .page-intro h1 { font-size: var(--step-4); letter-spacing: -0.045em; line-height: 0.98; max-width: 16ch; }
-.page-intro .lede { max-width: 38rem; }
+.page-intro .lede { max-width: 46rem; }
 
 .people {
   list-style: none; margin: 0; padding: 0;
