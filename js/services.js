@@ -355,7 +355,65 @@
     }
   }
 
-  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor };
+  /* ---------- 9. Startup advisory: pick the team, give it shape, then grow ---------- */
+  function startup(ctx, w, h, t) {
+    const cyc = 7.5, u = t % cyc;
+    const out = 1 - ease((u - 6.6) / 0.9);            // everything fades before the loop restarts
+    const slots = [[0.2, 0.24], [0.07, 0.68], [0.2, 0.68], [0.33, 0.68]];
+    const cols = [C.amber, C.leaf, C.signal, C.leaf];   // complementary profiles
+    const pick = [1, 4, 6, 8];                          // which candidates join the team
+    const N = 10, move = ease((u - 0.7) / 1.1);
+    for (let i = 0; i < N; i++) {
+      const sx = 0.04 + 0.34 * hash(i + 21), sy = 0.12 + 0.76 * hash(i + 57);
+      const k = pick.indexOf(i);
+      let x = sx, y = sy, a = lerp(0, 0.6, ease(u / 0.5));
+      if (k >= 0) { x = lerp(sx, slots[k][0], move); y = lerp(sy, slots[k][1], move); a = lerp(a, 1, move); }
+      else a *= 1 - move;
+      if (a < 0.02) continue;
+      ctx.fillStyle = k >= 0 ? rgba(move > 0.5 ? cols[k] : C.text, a * out) : rgba(C.muted, a * out);
+      ctx.beginPath(); ctx.arc(x * w, y * h, k === 0 ? 4 : 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    // structure: reporting lines, then the peer links that make it a culture
+    const link = ease((u - 1.9) / 0.6), peer = ease((u - 2.4) / 0.6);
+    const P = (s) => [s[0] * w, s[1] * h];
+    ctx.lineWidth = 1.2;
+    if (link > 0) {
+      const [rx, ry] = P(slots[0]);
+      for (let k = 1; k < 4; k++) {
+        const [cx, cy] = P(slots[k]);
+        ctx.strokeStyle = rgba(C.text, 0.5 * out);
+        ctx.beginPath(); ctx.moveTo(rx, ry + 5); ctx.lineTo(lerp(rx, cx, link), lerp(ry + 5, cy - 4, link)); ctx.stroke();
+      }
+    }
+    if (peer > 0) {
+      ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = rgba(C.signal, 0.6 * peer * out);
+      ctx.beginPath(); ctx.moveTo(slots[1][0] * w + 5, slots[1][1] * h); ctx.lineTo(slots[3][0] * w - 5, slots[3][1] * h); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(slots[2][0] * w, slots[2][1] * h + h * 0.02, w * 0.17, h * 0.13, 0, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    // growth: a hockey-stick curve takes off once the team is in shape
+    const x0 = w * 0.46, x1 = w * 0.96, yb = h * 0.88, yt = h * 0.1;
+    ctx.strokeStyle = rgba(C.muted, 0.35 * out); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x0, yt); ctx.lineTo(x0, yb + 0.5); ctx.lineTo(x1, yb + 0.5); ctx.stroke();
+    const g = ease((u - 2.9) / 2.6);
+    if (g > 0) {
+      const Y = (s) => yb - (yb - yt) * (Math.exp(3.2 * s) - 1) / (Math.exp(3.2) - 1);
+      ctx.beginPath(); ctx.moveTo(x0, yb);
+      for (let s = 0; s <= g; s += 0.02) ctx.lineTo(lerp(x0, x1, s), Y(s));
+      ctx.lineTo(lerp(x0, x1, g), Y(g));
+      ctx.lineTo(lerp(x0, x1, g), yb); ctx.closePath();
+      ctx.fillStyle = rgba(C.leaf, 0.12 * out); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x0, yb);
+      for (let s = 0; s <= g; s += 0.02) ctx.lineTo(lerp(x0, x1, s), Y(s));
+      ctx.lineTo(lerp(x0, x1, g), Y(g));
+      ctx.strokeStyle = rgba(C.leaf, out); ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = rgba(C.leaf, out);
+      ctx.beginPath(); ctx.arc(lerp(x0, x1, g), Y(g), 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup };
 
   const items = canvases.map((c) => ({ c, ctx: c.getContext("2d"), fn: VIZ[c.dataset.viz], w: 0, h: 0, on: false }));
   function size() {
