@@ -287,7 +287,75 @@
     ctx.beginPath(); ctx.arc(x0, y0, 3.5, 0, Math.PI * 2); ctx.fill();
   }
 
-  const VIZ = { branches, lifecycle, futures, heat, power, fit, review };
+  /* ---------- 8. Mentoring: insight flows one way, then the roles flip ---------- */
+  function mentor(ctx, w, h, t) {
+    const cyc = 8, u = t % cyc, half = cyc / 2;
+    const flip = u >= half;                 // second half: flipped mentoring
+    const p = (u % half) / half;            // progress within this half
+    const people = [{ x: w * 0.2 }, { x: w * 0.8 }];
+    const hy = h * 0.42, r = Math.min(w, h) * 0.085;
+    // the two channels: experience over the top, fresh perspective underneath
+    const arcs = [
+      { a: [w * 0.3, hy], c: [w * 0.5, -h * 0.12], b: [w * 0.7, hy], col: C.leaf },
+      { a: [w * 0.7, h * 0.66], c: [w * 0.5, h * 1.12], b: [w * 0.3, h * 0.66], col: C.signal },
+    ];
+    const at = (A, s) => [
+      (1 - s) * (1 - s) * A.a[0] + 2 * (1 - s) * s * A.c[0] + s * s * A.b[0],
+      (1 - s) * (1 - s) * A.a[1] + 2 * (1 - s) * s * A.c[1] + s * s * A.b[1],
+    ];
+    const active = flip ? 1 : 0;
+    const fade = ease(p / 0.12) * (1 - ease((p - 0.86) / 0.14));
+    arcs.forEach((A, i) => {
+      ctx.setLineDash(i === active ? [] : [3, 4]);
+      ctx.strokeStyle = rgba(A.col, i === active ? lerp(0.2, 0.55, fade) : 0.22);
+      ctx.lineWidth = i === active ? 1.5 : 1;
+      ctx.beginPath(); ctx.moveTo(A.a[0], A.a[1]); ctx.quadraticCurveTo(A.c[0], A.c[1], A.b[0], A.b[1]); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    // insight travelling along the active channel
+    const A = arcs[active];
+    for (let i = 0; i < 6; i++) {
+      const s = p * 1.25 - i * 0.07;
+      if (s < 0 || s > 1) continue;
+      const [x, y] = at(A, s);
+      ctx.fillStyle = rgba(A.col, 0.95 - i * 0.12);
+      ctx.beginPath(); ctx.arc(x, y, 2.8 - i * 0.25, 0, Math.PI * 2); ctx.fill();
+    }
+    // the people: whoever is receiving lights up as the insight lands
+    const receiver = flip ? 0 : 1, giver = 1 - receiver;
+    const lit = ease((p - 0.55) / 0.35) * (1 - ease((p - 0.9) / 0.1));
+    people.forEach((P, i) => {
+      const glow = i === receiver ? lit : 0;
+      if (glow > 0.01) {
+        ctx.fillStyle = rgba(A.col, 0.18 * glow);
+        ctx.beginPath(); ctx.arc(P.x, hy, r * (1.6 + 0.8 * glow), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = i === giver ? rgba(A.col, 0.9) : rgba(C.text, lerp(0.6, 0.95, glow));
+      ctx.fillStyle = rgba(C.text, 0.08);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(P.x, hy - r * 0.2, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(P.x, hy + r * 2.9, r * 1.9, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+    });
+    // the flip: a turning pair of arrows between the two halves
+    const sw = ((u + half / 2) % half) - half / 2;   // seconds from the nearest switch
+    const show = 1 - clamp(Math.abs(sw) / 0.6);
+    if (show > 0) {
+      const cx = w * 0.5, cy = h * 0.5, rr = Math.min(w, h) * 0.1;
+      const turn = ease((sw + 0.6) / 1.2);
+      ctx.strokeStyle = rgba(C.amber, show); ctx.fillStyle = rgba(C.amber, show); ctx.lineWidth = 1.5;
+      for (let k = 0; k < 2; k++) {
+        const a0 = turn * Math.PI + k * Math.PI + 0.35, a1 = a0 + Math.PI - 0.7;
+        ctx.beginPath(); ctx.arc(cx, cy, rr, a0, a1); ctx.stroke();
+        const ex = cx + rr * Math.cos(a1), ey = cy + rr * Math.sin(a1), tx = -Math.sin(a1), ty = Math.cos(a1);
+        ctx.beginPath();
+        ctx.moveTo(ex + tx * 4, ey + ty * 4);
+        ctx.lineTo(ex - ty * 3.5, ey + tx * 3.5); ctx.lineTo(ex + ty * 3.5, ey - tx * 3.5);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+  }
+
+  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor };
 
   const items = canvases.map((c) => ({ c, ctx: c.getContext("2d"), fn: VIZ[c.dataset.viz], w: 0, h: 0, on: false }));
   function size() {
