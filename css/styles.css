@@ -655,3 +655,4 @@ nav a[aria-current="page"] { color: var(--text); }
 /* Board cards: stamps sit on one line across the row, whatever the bio length */
 .people-4 .profile { display: flex; flex-direction: column; }
 .people-4 .profile .stamps-sm { margin-top: auto; padding-top: 1.25rem; }
+
