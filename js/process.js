@@ -6,7 +6,10 @@
 
    Several coloured signals move through the machine at once, like parallel
    lines of inquiry. The lead signal (green) drives the list beside the
-   diagram; clicking a state, in the diagram or the list, jumps there. */
+   diagram, slowly enough to read each step, and it waits while the mouse or
+   keyboard focus is on the list. Clicking a state, in the diagram or the
+   list, jumps there and hands control to the reader: from then on the list
+   only changes when they choose another step. */
 
 (function () {
   "use strict";
@@ -152,6 +155,18 @@
       default: return (i + 1) % N;
     }
   }
+  // The lead signal stays on a state long enough to read its text
+  // (about 4 words a second, never under 5 seconds).
+  const readTime = (i) => Math.max(5, items[i].querySelector("p").textContent.trim().split(/\s+/).length / 4);
+  // pinned: the reader picked a step, so the list no longer moves by itself.
+  // held: the mouse or keyboard focus is on the list, so wait for now.
+  let pinned = false, held = false;
+  const hold = (on) => () => (held = on);
+  list.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
+  list.addEventListener("pointerleave", hold(false));
+  list.addEventListener("focusin", hold(true));
+  list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && (held = false));
+
   const TRAIL = 14;
   function makeToken(color, lead, start, delay) {
     const g = el("g", { class: "token" }, gTokens);
@@ -160,7 +175,7 @@
     return {
       g, dots, color, lead, at: start, edge: null, next: start,
       phase: "dwell", t: -delay, hist: [], speed: lead ? 1 : 0.75 + Math.random() * 0.5,
-      dwell: lead ? 2.4 : 0.5 + Math.random() * 0.8,
+      dwell: lead ? readTime(start) : 0.5 + Math.random() * 0.8,
     };
   }
   const tokens = [
@@ -183,7 +198,8 @@
   jump = (i) => {
     const lead = tokens[0];
     if (lead.edge) lead.edge.classList.remove("hot");
-    lead.at = i; lead.phase = "dwell"; lead.t = -1.5; lead.hist = []; lead.g.style.opacity = "0";
+    lead.at = i; lead.phase = "dwell"; lead.t = 0; lead.hist = []; lead.g.style.opacity = "0";
+    pinned = true;
     setActive(i);
   };
 
@@ -191,6 +207,8 @@
   function stepToken(tk, dt) {
     tk.t += dt;
     if (tk.phase === "dwell") {
+      // The lead signal parks on the reader's step instead of moving on.
+      if (tk.lead && (pinned || held)) { tk.t = Math.min(tk.t, tk.dwell); return; }
       if (tk.t > tk.dwell) {
         tk.next = nextOf(tk.at);
         tk.edge = edges[`${tk.at}-${tk.next}`];
@@ -210,7 +228,7 @@
       d.setAttribute("cx", f(h[0])); d.setAttribute("cy", f(h[1]));
     });
     if (k >= 1) {
-      if (tk.lead) { tk.edge.classList.remove("hot"); setActive(tk.next); }
+      if (tk.lead) { tk.edge.classList.remove("hot"); setActive(tk.next); tk.dwell = readTime(tk.next); }
       pulse(tk.next, tk.color);
       tk.at = tk.next; tk.phase = "dwell"; tk.t = 0; tk.hist = [];
       tk.g.style.opacity = "0";
