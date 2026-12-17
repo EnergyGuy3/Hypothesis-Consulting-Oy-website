@@ -15,6 +15,8 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 - `js/main.js`: header and footer behaviour
 - `blog/posts/*.md`: blog posts in Markdown; `blog/*.html` are generated from them
 - `tools/build_blog.py`: builds the blog; `tests/`: its unit tests
+- `404.html`: the "page not found" page GitHub Pages shows for any missing address (uses full https://hypothesisconsulting.fi/ addresses so it works at any depth)
+- `.github/workflows/link-check.yml` + `lychee.toml`: weekly check of every link; opens an issue when links break and closes it when they work again
 - `assets/`: logo mark (transparent PNG) and icons, derived from `HC logo.pptx`
 
 Brand colours: leaf green `#8DC73F`, circuit green `#006231`.

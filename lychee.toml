@@ -1,0 +1,32 @@
+# Settings for the weekly link check (.github/workflows/link-check.yml).
+# Docs: https://lychee.cli.rs/config/
+
+# Check that #anchors such as index.html#services really exist on the page.
+include_fragments = "anchor-only"
+
+# Be patient and polite with other people's servers.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+# Status codes that count as "the link is fine".
+#  401 = paywalled news sites (WSJ) ask a checker to log in.
+#  403 = the site refuses automated checkers (Bloomberg, publishers behind DOIs).
+#  429 = "too many requests", the site is rate limiting us, not a broken page.
+#  999 = LinkedIn's answer to every bot.
+# A really broken link still shows up: 404 page gone, 410, 5xx server errors,
+# domain no longer exists, timeouts after retries.
+accept = ["200..=299", "401", "403", "429", "999"]
+
+# Never checked: LinkedIn blocks all checkers, the font host only answers to
+# real stylesheet requests, and mail addresses cannot be verified reliably.
+exclude = [
+  '^https?://([a-z]+\.)?linkedin\.com/',
+  '^https://fonts\.bunny\.net',
+]
+include_mail = false
+
+# The blog template has placeholders, not real links.
+exclude_path = ["blog/_template\\.html$"]

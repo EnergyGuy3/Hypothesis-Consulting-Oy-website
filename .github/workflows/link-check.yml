@@ -1,0 +1,83 @@
+# Weekly link check
+#
+# Every Monday morning GitHub opens every page of the site and tests each link:
+# links between our own pages (including #section anchors) and links to other
+# websites. Settings, and the list of sites that block checkers, are in lychee.toml.
+#
+# - Broken links found: an issue called "Broken links found by the weekly check"
+#   is opened (or updated, if one is already open) with the list.
+# - Everything fine again: that issue is closed automatically.
+# - On a pull request that changes pages, the same check runs and shows its
+#   result on the pull request, but no issue is opened.
+#
+# You can also run it by hand: Actions tab > "Link check" > "Run workflow".
+
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # Mondays 05:00 UTC (07:00 Helsinki in winter)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**.html"
+      - "lychee.toml"
+      - ".github/workflows/link-check.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --root-dir ${{ github.workspace }}
+            --no-progress
+            './**/*.html'
+          output: lychee/report.md
+          fail: false
+          jobSummary: true
+
+      - name: Open, update or close the report issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          TITLE: Broken links found by the weekly check
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                   --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ "$EXIT_CODE" != "0" ]; then
+            {
+              echo "The link check on $(date -u +%Y-%m-%d) found links that do not work."
+              echo "Fix or remove them; this issue closes itself after a clean check."
+              echo
+              echo "Full run: $RUN_URL"
+              echo
+              cat lychee/report.md
+            } > body.md
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file body.md
+              gh issue comment "$number" --body "Still broken on $(date -u +%Y-%m-%d). The list above is updated: $RUN_URL"
+            else
+              gh issue create --title "$TITLE" --body-file body.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "All links work again ($(date -u +%Y-%m-%d)): $RUN_URL"
+          fi
+
+      - name: Fail the check on a pull request with broken links
+        if: github.event_name == 'pull_request' && steps.lychee.outputs.exit_code != '0'
+        run: |
+          echo "::error::Broken links found. See the summary of this run for the list."
+          exit 1
