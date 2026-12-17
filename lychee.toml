@@ -12,12 +12,13 @@ max_concurrency = 8
 user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 # Status codes that count as "the link is fine".
-#  403 = the site refuses automated checkers (WSJ, Bloomberg, publishers behind DOIs).
+#  401 = paywalled news sites (WSJ) ask a checker to log in.
+#  403 = the site refuses automated checkers (Bloomberg, publishers behind DOIs).
 #  429 = "too many requests", the site is rate limiting us, not a broken page.
 #  999 = LinkedIn's answer to every bot.
 # A really broken link still shows up: 404 page gone, 410, 5xx server errors,
 # domain no longer exists, timeouts after retries.
-accept = ["200..=299", "403", "429", "999"]
+accept = ["200..=299", "401", "403", "429", "999"]
 
 # Never checked: LinkedIn blocks all checkers, the font host only answers to
 # real stylesheet requests, and mail addresses cannot be verified reliably.
