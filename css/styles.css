@@ -651,3 +651,7 @@ nav a[aria-current="page"] { color: var(--text); }
 .profile-text p + p { margin-top: 1.1rem; }
 @media (max-width: 860px) { .profile-lead { grid-template-columns: 1fr; } }
 .about-more { margin-top: 2rem; }
+
+/* Board cards: stamps sit on one line across the row, whatever the bio length */
+.people-4 .profile { display: flex; flex-direction: column; }
+.people-4 .profile .stamps-sm { margin-top: auto; padding-top: 1.25rem; }
