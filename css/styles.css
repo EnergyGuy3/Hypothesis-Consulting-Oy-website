@@ -492,15 +492,6 @@ nav a:hover { color: var(--text); }
 }
 
 /* ---------- Research and media ---------- */
-.research-stats {
-  margin: 0 0 2.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.5rem 0;
-}
-.research-stats dt { font-size: 0.8rem; color: var(--muted); }
-.research-stats dd {
-  margin: 0.3rem 0 0; font-family: var(--mono); font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.6rem);
-  color: var(--leaf); letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
-}
 .pub-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
 .pub-filters button {
   font: inherit; font-size: 0.88rem; color: var(--muted); background: none; cursor: pointer;
@@ -539,7 +530,6 @@ a.pub-title:hover { text-decoration-color: var(--leaf); }
 .pub-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--muted); }
 .pub-note a { color: var(--text); }
 @media (max-width: 760px) {
-  .research-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pub { grid-template-columns: 4.5rem minmax(0, 1fr); }
   .pub-cites { grid-column: 2; justify-self: start; width: 9rem; text-align: left; }
   .pub-cites::after { left: 0; right: auto; }
