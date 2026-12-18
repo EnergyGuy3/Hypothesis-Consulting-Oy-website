@@ -2,9 +2,9 @@
 #
 # Every Monday morning GitHub opens every page of the site and tests each link:
 # links between our own pages (including #section anchors) and links to other
-# websites. Links to https://hypothesisconsulting.fi/assets/ (used by 404.html)
-# are checked against the files in the branch, so a new image passes before
-# it is live. Settings, and the list of sites that block checkers, are in lychee.toml.
+# websites. Links to https://hypothesisconsulting.fi/assets/ and to our own
+# pages there (used by 404.html and the canonical tags) are checked against the
+# files in the branch, so a new page or image passes before it is live. Settings, and the list of sites that block checkers, are in lychee.toml.
 #
 # - Broken links found: an issue called "Broken links found by the weekly check"
 #   is opened (or updated, if one is already open) with the list.
@@ -44,6 +44,7 @@ jobs:
             --config lychee.toml
             --root-dir ${{ github.workspace }}
             --remap '^https://hypothesisconsulting\.fi/assets/(.*)$ file://${{ github.workspace }}/assets/$1'
+            --remap '^https://hypothesisconsulting\.fi/([a-z0-9-]+\.html)(#.*)?$ file://${{ github.workspace }}/$1$2'
             --no-progress
             './**/*.html'
           output: lychee/report.md
