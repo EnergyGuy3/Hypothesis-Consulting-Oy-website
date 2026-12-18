@@ -709,3 +709,9 @@ nav a[aria-current="page"] { color: var(--text); }
 .people-4 .profile { display: flex; flex-direction: column; }
 .people-4 .profile .stamps-sm { margin-top: auto; padding-top: 1.25rem; }
 
+
+/* Five board cards: one row of five on wide screens, otherwise three then two */
+.people-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1280px) { .people-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; } }
+@media (max-width: 1000px) { .people-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .people-5 { grid-template-columns: 1fr; } }
