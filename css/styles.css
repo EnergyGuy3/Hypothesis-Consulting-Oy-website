@@ -249,7 +249,7 @@ nav a:hover { color: var(--text); }
 
 /* Contact */
 .contact { padding-block: clamp(5rem, 11vw, 8rem); border-top: 1px solid var(--line); text-align: left; }
-.contact h2 { font-size: var(--step-4); letter-spacing: -0.045em; max-width: 14ch; }
+.contact h1, .contact h2 { font-size: var(--step-4); letter-spacing: -0.045em; max-width: 14ch; }
 .contact p { margin-block: 1.5rem 2.25rem; color: var(--muted); max-width: 32rem; font-size: 1.15rem; }
 .contact .btn { font-size: 1.05rem; }
 
@@ -709,3 +709,33 @@ nav a[aria-current="page"] { color: var(--text); }
 .people-4 .profile { display: flex; flex-direction: column; }
 .people-4 .profile .stamps-sm { margin-top: auto; padding-top: 1.25rem; }
 
+
+/* ---------- Split site: short home page with teasers, one page per menu item ---------- */
+.contact-page .contact { border-top: 0; padding-top: clamp(8rem, 16vw, 11rem); }
+.page-intro + .section { border-top: 1px solid var(--line); }
+.teaser-alt { background: var(--night-2); }
+.teaser-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+.teaser-list a {
+  display: block; padding-block: 1rem; border-top: 1px solid var(--line);
+  color: var(--text); text-decoration: none; font-size: var(--step-1); font-weight: 500;
+}
+.teaser-list a:hover { color: var(--leaf); }
+.teaser-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem;
+}
+.teaser-steps li { padding-top: 1rem; border-top: 2px solid var(--line); font-weight: 600; font-size: 1.05rem; }
+.teaser-steps li:last-child { border-top-color: var(--leaf); }
+.teaser-steps span { display: block; font-family: var(--mono); font-size: 0.8rem; font-weight: 400; color: var(--signal); margin-bottom: 0.35rem; }
+.teaser-more { margin: 2.5rem 0 0; }
+@media (max-width: 900px) {
+  .teaser-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teaser-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .teaser-list { grid-template-columns: 1fr; }
+  .teaser-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

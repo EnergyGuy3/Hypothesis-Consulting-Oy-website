@@ -11,7 +11,7 @@ Each post is a Markdown file with a small front matter block::
 
 Running ``python tools/build_blog.py`` from the repository root writes
 ``blog/<slug>.html`` for every post (the slug is the file name) and rewrites
-the post list in ``index.html`` between the ``BLOG:START`` and ``BLOG:END``
+the post lists in ``index.html`` and ``blog.html`` between the ``BLOG:START`` and ``BLOG:END``
 markers, newest first. It also writes ``sitemap.xml`` for the home page and
 every other page and post, using the site's address in ``SITE_URL``.
 """
@@ -34,7 +34,11 @@ INDEX = ROOT / "index.html"
 SITE_URL = "https://hypothesisconsulting.fi"
 SITEMAP = ROOT / "sitemap.xml"
 # Other top-level pages listed in the sitemap after the home page
-EXTRA_PAGES = ("about.html", "privacy.html", "invoicing.html")
+EXTRA_PAGES = (
+    "services.html", "approach.html", "research.html", "blog.html", "about.html", "contact.html",
+    "privacy.html", "invoicing.html",
+)
+LIST_PAGES = (INDEX, ROOT / "blog.html")
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 REQUIRED = ("title", "date", "summary")
 
@@ -219,7 +223,7 @@ def replace_between(text: str, block: str) -> str:
 
 
 def main() -> None:
-    """Build every post page and refresh the list on the home page."""
+    """Build every post page and refresh the post lists on the home and blog pages."""
     template = TEMPLATE.read_text(encoding="utf-8")
     posts = [
         parse_post(path.read_text(encoding="utf-8"), path.stem)
@@ -228,8 +232,9 @@ def main() -> None:
     for post in posts:
         out = ROOT / "blog" / f"{post.slug}.html"
         out.write_text(render_post(post, template), encoding="utf-8", newline="\n")
-    index = INDEX.read_text(encoding="utf-8")
-    INDEX.write_text(replace_between(index, render_cards(posts)), encoding="utf-8", newline="\n")
+    cards = render_cards(posts)
+    for page in LIST_PAGES:
+        page.write_text(replace_between(page.read_text(encoding="utf-8"), cards), encoding="utf-8", newline="\n")
     SITEMAP.write_text(render_sitemap(posts, dt.date.today()), encoding="utf-8", newline="\n")
     print(f"Built {len(posts)} post(s) and the sitemap.")
 

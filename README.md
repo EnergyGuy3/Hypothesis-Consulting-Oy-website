@@ -4,7 +4,8 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 
 ## Structure
 
-- `index.html`: all page content (hero, services, approach, about, research and media, blog, contact)
+- `index.html`: the short home page: the hero animation, then one teaser per section linking to its page
+- `services.html`, `approach.html`, `research.html`, `blog.html`, `contact.html`: one page per menu item; `about.html`, `privacy.html`, `invoicing.html`: company pages
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops
@@ -32,7 +33,7 @@ python -m http.server 8000
 ## Write a blog post
 
 1. Copy `blog/posts/why-hypothesis.md` to `blog/posts/<short-name>.md` and edit the front matter (title, date as YYYY-MM-DD, summary) and the text.
-2. Build the pages and the list on the home page:
+2. Build the pages and the post lists on the home and blog pages:
 
 ```powershell
 python -m pip install -r requirements.txt
