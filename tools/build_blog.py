@@ -11,7 +11,7 @@ Each post is a Markdown file with a small front matter block::
 
 Running ``python tools/build_blog.py`` from the repository root writes
 ``blog/<slug>.html`` for every post (the slug is the file name) and rewrites
-the post list in ``index.html`` between the ``BLOG:START`` and ``BLOG:END``
+the post list in ``blog.html`` between the ``BLOG:START`` and ``BLOG:END``
 markers, newest first. It also writes ``sitemap.xml`` for the home page and
 every other page and post, using the site's address in ``SITE_URL``.
 """
@@ -30,11 +30,11 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "blog" / "posts"
 TEMPLATE = ROOT / "blog" / "_template.html"
-INDEX = ROOT / "index.html"
+BLOG_PAGE = ROOT / "blog.html"
 SITE_URL = "https://hypothesisconsulting.fi"
 SITEMAP = ROOT / "sitemap.xml"
 # Other top-level pages listed in the sitemap after the home page
-EXTRA_PAGES = ("services.html", "approach.html", "research.html", "about.html", "privacy.html", "invoicing.html")
+EXTRA_PAGES = ("services.html", "approach.html", "research.html", "blog.html", "about.html", "privacy.html", "invoicing.html")
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 REQUIRED = ("title", "date", "summary")
 
@@ -181,7 +181,7 @@ def render_post(post: Post, template: str) -> str:
 
 
 def render_cards(posts: list[Post]) -> str:
-    """Render the post cards for the home page, newest first.
+    """Render the post cards for the blog page, newest first.
 
     Parameters
     ----------
@@ -204,7 +204,7 @@ def render_cards(posts: list[Post]) -> str:
 
 
 def replace_between(text: str, block: str) -> str:
-    """Replace everything between the blog markers in ``index.html``.
+    """Replace everything between the blog markers in ``blog.html``.
 
     Raises
     ------
@@ -212,14 +212,14 @@ def replace_between(text: str, block: str) -> str:
         If either marker is missing.
     """
     if START not in text or END not in text:
-        raise ValueError("index.html lacks the BLOG:START / BLOG:END markers")
+        raise ValueError("blog.html lacks the BLOG:START / BLOG:END markers")
     head, rest = text.split(START, 1)
     _, tail = rest.split(END, 1)
     return f"{head}{START}\n{block}\n{END}{tail}"
 
 
 def main() -> None:
-    """Build every post page and refresh the list on the home page."""
+    """Build every post page and refresh the list on the blog page."""
     template = TEMPLATE.read_text(encoding="utf-8")
     posts = [
         parse_post(path.read_text(encoding="utf-8"), path.stem)
@@ -228,8 +228,8 @@ def main() -> None:
     for post in posts:
         out = ROOT / "blog" / f"{post.slug}.html"
         out.write_text(render_post(post, template), encoding="utf-8", newline="\n")
-    index = INDEX.read_text(encoding="utf-8")
-    INDEX.write_text(replace_between(index, render_cards(posts)), encoding="utf-8", newline="\n")
+    page = BLOG_PAGE.read_text(encoding="utf-8")
+    BLOG_PAGE.write_text(replace_between(page, render_cards(posts)), encoding="utf-8", newline="\n")
     SITEMAP.write_text(render_sitemap(posts, dt.date.today()), encoding="utf-8", newline="\n")
     print(f"Built {len(posts)} post(s) and the sitemap.")
 
