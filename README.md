@@ -4,10 +4,11 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 
 ## Structure
 
-- `index.html`: all page content (hero, services and approach introductions, Autonomio, about, blog, contact)
+- `index.html`: all page content (hero, services and approach introductions, Autonomio, about, contact)
 - `services.html`: the services, opened from the Services menu item and the button on the main page
 - `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
 - `research.html`: the company's own publications and media (an empty framework for now), and the personal publications, media, talks and podcasts of Matti and Ilkka behind one button each, opened from the Research & media menu item
+- `blog.html`: the list of blog posts, opened from the Blog menu item; the list itself is written by `tools/build_blog.py`
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops; announces each step so that the Autonomio workflow below it follows
@@ -35,7 +36,7 @@ python -m http.server 8000
 ## Write a blog post
 
 1. Copy `blog/posts/why-hypothesis.md` to `blog/posts/<short-name>.md` and edit the front matter (title, date as YYYY-MM-DD, summary) and the text.
-2. Build the pages and the list on the home page:
+2. Build the pages and the list on the blog page (`blog.html`):
 
 ```powershell
 python -m pip install -r requirements.txt

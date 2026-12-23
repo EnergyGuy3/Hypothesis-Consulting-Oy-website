@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:400,500&display=swap">
   <link rel="stylesheet" href="css/styles.css?v=2026-12-23j">
-  <!-- Research & media used to be a section here; send old #research links to its page -->
-  <script>if (location.hash === "#research") location.replace("research.html");</script>
+  <!-- Research & media and the blog used to be sections here; send old #research and #blog links to their pages -->
+  <script>if (/^#(research|blog)$/.test(location.hash)) location.replace(location.hash.slice(1) + ".html");</script>
   <link rel="canonical" href="https://hypothesisconsulting.fi/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hypothesisconsulting.fi/">
@@ -39,7 +39,7 @@
           <li><a href="services.html">Services</a></li>
           <li><a href="approach.html">Approach</a></li>
           <li><a href="research.html">Research &amp; media</a></li>
-          <li><a href="#blog">Blog</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="about.html">About</a></li>
           <li><a class="nav-cta" href="#contact">Contact</a></li>
         </ul>
@@ -154,21 +154,6 @@
       </div>
     </section>
 
-    <!-- BLOG: the list between the markers is written by tools/build_blog.py -->
-    <section class="section blog" id="blog" aria-labelledby="blog-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="blog-title">Blog</h2>
-          <p>Short reads on energy, AI and evidence, written for people who have decisions to make. Each one is shared on LinkedIn, so come and join the conversation.</p>
-        </div>
-        <ol class="posts">
-<!-- BLOG:START -->
-          <li class="post-card"><a href="blog/why-hypothesis.html"><time datetime="2026-12-16">2026-12-16</time><h3>Why a consultancy called Hypothesis</h3><p>A hunch is where a project starts, not where it ends. Here is why we named the company after the first step of the scientific method.</p></a></li>
-<!-- BLOG:END -->
-        </ol>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
@@ -198,7 +183,7 @@
           <li><a href="services.html">Services</a></li>
           <li><a href="approach.html">Approach</a></li>
           <li><a href="research.html">Research &amp; media</a></li>
-          <li><a href="#blog">Blog</a></li>
+          <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-label="Company">
