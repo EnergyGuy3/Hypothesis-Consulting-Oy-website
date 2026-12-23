@@ -455,10 +455,9 @@ nav a:hover { color: var(--text); }
 
 /* Motto with the Nietzsche denoising animation */
 .about-top {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start;
 }
-.about-top .motto { order: -1; }
 .about-top h1 { font-size: clamp(2.4rem, 1.2rem + 3.2vw, 4rem); }
 .motto figure { margin: 0; }
 .motto blockquote { margin: 0; }
@@ -496,7 +495,6 @@ nav a:hover { color: var(--text); }
   .service { gap: 0.35rem; padding-block: 1rem; }
   .service .viz { order: -1; max-width: 13rem; height: 5.25rem; margin-bottom: 0.25rem; }
   .about-top { grid-template-columns: 1fr; }
-  .about-top .motto { order: 0; }
 }
 @media (max-width: 560px) {
   .denoise { grid-template-columns: 1fr; }
