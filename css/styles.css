@@ -453,26 +453,27 @@ nav a:hover { color: var(--text); }
 }
 .site-footer a { color: var(--text); }
 
-/* Motto with the Kant denoising animation */
-.motto { padding-block: clamp(4.5rem, 10vw, 8rem); border-top: 1px solid var(--line); }
-.motto figure { margin: 0; }
-.motto-inner {
-  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
-  gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
+/* Motto with the Nietzsche denoising animation */
+.about-top {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start;
 }
+.about-top h1 { font-size: clamp(2.4rem, 1.2rem + 3.2vw, 4rem); }
+.motto figure { margin: 0; }
 .motto blockquote { margin: 0; }
 .motto blockquote p {
-  font-size: var(--step-4); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
-  max-width: 13ch;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.32;
+  max-width: 34ch; text-wrap: pretty;
 }
-.motto-quote figcaption { margin-top: 1.5rem; color: var(--muted); }
-.kant {
+.motto .motto-quote { margin-top: 2rem; }
+.motto-quote figcaption { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+.denoise {
   display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
   gap: 1.25rem 1.5rem; align-items: end;
 }
-#kant { width: 100%; aspect-ratio: 1; border-radius: 0.5rem; image-rendering: pixelated; }
-.kant-panel { font-size: 0.88rem; }
-#kant-step { font-family: var(--mono); color: var(--signal); margin-bottom: 0.9rem; font-size: 0.8rem; }
+#denoise { width: 100%; aspect-ratio: 1; border-radius: 0.5rem; image-rendering: pixelated; }
+.denoise-panel { font-size: 0.88rem; }
+#denoise-step { font-family: var(--mono); color: var(--signal); margin-bottom: 0.9rem; font-size: 0.8rem; }
 .classifier { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 .classifier li {
   display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.5rem;
@@ -486,16 +487,17 @@ nav a:hover { color: var(--text); }
 }
 .classifier li.top { color: var(--text); }
 .classifier li.top i { background: var(--leaf); opacity: 1; }
-.kant > figcaption { grid-column: 1 / -1; color: var(--muted); font-size: 0.85rem; }
+.denoise > figcaption { grid-column: 1 / -1; color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 1100px) { .denoise { align-items: start; } }
 
 @media (max-width: 860px) {
   .service { grid-template-columns: 1fr; }
   .service { gap: 0.35rem; padding-block: 1rem; }
   .service .viz { order: -1; max-width: 13rem; height: 5.25rem; margin-bottom: 0.25rem; }
-  .motto-inner { grid-template-columns: 1fr; }
+  .about-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .kant { grid-template-columns: 1fr; }
+  .denoise { grid-template-columns: 1fr; }
 }
 
 /* Credential stamps (own design, no university logos) */
