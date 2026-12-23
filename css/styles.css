@@ -399,7 +399,7 @@ nav a:hover { color: var(--text); }
 .sym-weave { position: absolute; max-width: none; image-rendering: pixelated; pointer-events: none; }
 .sym-stages {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto 9rem auto; column-gap: 1.5rem;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto 9rem auto; column-gap: 1.5rem;
 }
 .sym-stage { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
 .sym-stage p { font-size: 1rem; line-height: 1.4; transition: color .3s; }
@@ -411,6 +411,20 @@ nav a:hover { color: var(--text); }
 .sym-tool p { margin-top: 0.5rem; color: var(--slate-muted); }
 .sym-stage.on h3 a { color: var(--autonomio); }
 .sym-stage.on p { color: #f7f7f2; }
+/* The world model that every tool feeds. Its first column matches the first stage above. */
+.sym-world {
+  position: relative; margin-top: 2.5rem; padding: 5.5rem 0 2.5rem;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 1.5rem; align-items: start;
+}
+.sym-roots { position: absolute; left: 0; top: 0; max-width: none; image-rendering: pixelated; pointer-events: none; }
+.sym-globe { height: 9rem; }
+.sym-world-text { position: relative; grid-column: 2 / -1; }
+.sym-world h3 { font-size: clamp(1.6rem, 1rem + 1.2vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+.sym-world h3 a { color: #f7f7f2; text-decoration: none; }
+.sym-world h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.sym-world p { max-width: 40rem; margin-top: 0.75rem; color: var(--slate-muted); }
+.sym-world p a { color: #f7f7f2; text-underline-offset: 0.3em; text-decoration-color: var(--autonomio); }
+.sym-world .sym-world-lede { font-size: 1.35rem; line-height: 1.35; color: #f7f7f2; }
 .tooling-links { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .tooling-links a { color: #f7f7f2; text-underline-offset: 0.3em; text-decoration-color: var(--autonomio); }
 @media (max-width: 1000px) {
@@ -420,6 +434,9 @@ nav a:hover { color: var(--text); }
   .sym-ours { grid-column: 2; grid-row: 1; align-self: start; padding: 1.4rem 0 0.75rem; }
   .sym-tool { grid-column: 2; grid-row: 2; padding: 0 0 1.4rem; }
   .sym-stage p { max-width: 32rem; }
+  .sym-world { margin-top: 0; padding-top: 3rem; padding-bottom: 0; grid-template-columns: 5.25rem minmax(0, 1fr); }
+  .sym-world-text { grid-column: 2; }
+  .sym-globe { height: 5.25rem; }
 }
 @media (max-width: 860px) { .sym-head { grid-template-columns: 1fr; } }
 .site-footer a { color: var(--text); }
