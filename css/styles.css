@@ -391,36 +391,17 @@ nav a:hover { color: var(--text); }
 .sym-intro { font-size: 1.15rem; line-height: 1.5; }
 .sym-intro p { max-width: 36rem; }
 .sym-intro p + p { margin-top: 1rem; }
-.sym-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--slate-line); color: var(--slate-muted); }
-.sym-key span::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.55em; background: var(--leaf); }
-.sym-key .sym-key-tools::before { background: var(--autonomio); }
-.sym-stages {
-  list-style: none; margin: 2rem 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 1.5rem;
-}
-.sym-stage { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
-.sym-stage p { font-size: 1rem; line-height: 1.4; transition: color .3s; }
-.sym-ours { align-self: end; padding-bottom: 1.25rem; color: color-mix(in srgb, var(--leaf) 55%, #f7f7f2); }
-.sym-tool { padding-top: 1.1rem; border-top: 1px solid var(--autonomio); }
-.sym-tool h3 { font-size: clamp(1.6rem, 1rem + 1.2vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
-.sym-tool h3 a { color: #f7f7f2; text-decoration: none; transition: color .3s; }
-.sym-tool h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.sym-tool p { margin-top: 0.5rem; color: var(--slate-muted); }
-/* The world model that every tool feeds */
-.sym-world { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--slate-line); }
-.sym-world h3 { font-size: clamp(1.6rem, 1rem + 1.2vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
-.sym-world h3 a { color: #f7f7f2; text-decoration: none; }
-.sym-world h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.sym-world p { max-width: 40rem; margin-top: 0.75rem; color: var(--slate-muted); }
-.sym-world p a { color: #f7f7f2; text-underline-offset: 0.3em; text-decoration-color: var(--autonomio); }
-.sym-world .sym-world-lede { font-size: 1.35rem; line-height: 1.35; color: #f7f7f2; }
-.tooling-links { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+.sym-intro .tooling-links { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .tooling-links a { color: #f7f7f2; text-underline-offset: 0.3em; text-decoration-color: var(--autonomio); }
-@media (max-width: 1000px) {
-  .sym-stages { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 2rem; }
-  .sym-stage { grid-row: auto; grid-template-rows: auto auto; }
-  .sym-stage p { max-width: 32rem; }
-}
+/* "Augmented by Autonomio tooling": the ring turns slowly, the words stay upright */
+.symbiosis .stamp-autonomio { --tone: var(--autonomio); width: 10.5rem; align-self: center; font-family: var(--sans); }
+.stamp-autonomio .stamp-big { font-size: 1rem; }
+.stamp-autonomio .stamp-small { max-width: none; font-size: 0.68rem; }
+.stamp-autonomio svg { animation: stamp-spin 48s linear infinite; transition: none; }
+.stamp-autonomio:hover svg { transform: rotate(-12deg); }
+@keyframes stamp-spin { from { transform: rotate(-12deg); } to { transform: rotate(348deg); } }
+@media (prefers-reduced-motion: reduce) { .stamp-autonomio svg { animation: none; } }
+@media (min-width: 1101px) { .sym-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; column-gap: clamp(2rem, 3.5vw, 3rem); } }
 @media (max-width: 860px) { .sym-head { grid-template-columns: 1fr; } }
 
 /* approach.html: the Autonomio workflow in step with the diagram (js/workflow.js) */
