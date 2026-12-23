@@ -164,6 +164,19 @@ nav a:hover { color: var(--text); }
 .services-teaser p + p { margin-top: 1.1rem; }
 .services-teaser .btn { margin-top: 2rem; }
 
+/* approach.html: introduction beside a quotation */
+.approach-intro-grid {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 7rem); align-items: start;
+}
+.approach-intro-copy p:not(.lede) { margin-top: 1.1rem; color: var(--muted); max-width: 38rem; }
+.approach-quote { margin: 1.6rem 0 0; padding-left: clamp(1.25rem, 2.5vw, 2rem); border-left: 3px solid var(--leaf); }
+.approach-quote blockquote { margin: 0; }
+.approach-quote blockquote p { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem); font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; }
+.approach-quote figcaption { margin-top: 1.5rem; color: var(--muted); }
+.approach-quote figcaption b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) { .approach-intro-grid { grid-template-columns: 1fr; } }
+
 /* Approach: a state machine (diagram built by js/process.js) */
 .approach { background: var(--night-2); }
 .machine {

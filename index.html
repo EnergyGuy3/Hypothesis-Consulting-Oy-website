@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-23b">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-23c">
   <link rel="canonical" href="https://hypothesisconsulting.fi/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hypothesisconsulting.fi/">
@@ -35,7 +35,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span></button>
         <ul id="menu">
           <li><a href="services.html">Services</a></li>
-          <li><a href="#approach">Approach</a></li>
+          <li><a href="approach.html">Approach</a></li>
           <li><a href="#research">Research &amp; media</a></li>
           <li><a href="#blog">Blog</a></li>
           <li><a href="about.html">About</a></li>
@@ -91,72 +91,18 @@
       </div>
     </section>
 
-    <!-- APPROACH -->
+    <!-- APPROACH: a short introduction; the steps and tools are on approach.html -->
     <section class="section approach" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head services-teaser">
           <div>
             <p class="eyebrow">Approach</p>
-            <h2 id="approach-title">How a project runs</h2>
+            <h2 id="approach-title">Our name is our method</h2>
           </div>
-          <p>Our name is our method! Every project runs on the hypothetico-deductive method of science: your question becomes a hypothesis, and the hypothesis has to survive real data before it reaches your desk. AI tools do the heavy lifting at each step, so evidence arrives far faster than in traditional research. And it is a loop, not a line: when the evidence says no, we rethink and go again, before a wrong assumption becomes an expensive decision.</p>
-        </div>
-        <div class="machine">
-          <figure class="machine-diagram" aria-hidden="true">
-            <svg id="loop" viewBox="0 0 660 620"></svg>
-          </figure>
-          <ol class="states">
-            <li data-state="0" class="active">
-              <button type="button" aria-expanded="true"><span class="state-n">1</span>Observation</button>
-              <p>Every project starts from what you already see: your data, your market, your pain points. From these particulars we reason inductively towards a question worth testing, and AI-assisted literature review shows what is already known.</p>
-            </li>
-            <li data-state="1">
-              <button type="button" aria-expanded="false"><span class="state-n">2</span>Hypothesis</button>
-              <p>We state plainly what we expect to find, so the work has a clear target and a clear way to be wrong.</p>
-            </li>
-            <li data-state="2">
-              <button type="button" aria-expanded="false"><span class="state-n">3</span>Team</button>
-              <p>For every task we hand-pick a dream team from our pool of top specialists and freelance researchers, and your own specialists can join it too. Each question is tackled by people who know both the field and your business inside out.</p>
-            </li>
-            <li data-state="3">
-              <button type="button" aria-expanded="false"><span class="state-n">4</span>Prediction</button>
-              <p>With logic and the team&#8217;s domain knowledge, we deduce what we should observe if the hypothesis holds. Our auxiliary assumptions are written down, not hidden, and we build the software instruments to measure it all.</p>
-            </li>
-            <li data-state="4">
-              <button type="button" aria-expanded="false"><span class="state-n">5</span>Experiment</button>
-              <p>Reproducible experiments and analyses put the prediction to the test. Need more data? We go round again. Rejected? Back to the observations, remembering that an assumption may be the culprit.</p>
-            </li>
-            <li data-state="5">
-              <button type="button" aria-expanded="false"><span class="state-n">6</span>Decision</button>
-              <p>Corroborated and tested further, the result becomes a short, defensible recommendation with the numbers and verified citations behind it, ready for your board, your customers, your policymakers or a journal.</p>
-            </li>
-          </ol>
-        </div>
-        <div class="tooling">
-          <div class="stamp stamp-autonomio" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs><path id="ring4" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-              <circle cx="60" cy="60" r="57" class="stamp-edge"/>
-              <circle cx="60" cy="60" r="37" class="stamp-inner"/>
-              <text class="stamp-ring"><textPath href="#ring4" startOffset="0" textLength="284" lengthAdjust="spacing">AUTONOMIO &#8226; NON-PROFIT AI LAB &#8226; FINLAND &#8226;</textPath></text>
-            </svg>
-            <span class="stamp-big">Augmented</span>
-            <span class="stamp-small">since 2014</span>
-          </div>
-          <div class="tooling-body">
-            <!-- Autonomio's logo is its wordmark, set in Finlandica as on autonom.io -->
-            <a class="autonomio-mark" href="https://autonom.io" aria-label="Autonomio">AUTONOMIO</a>
-            <p class="tooling-lede">Our research workflow runs on open-source tools from Autonomio, a non-profit AI research laboratory in Finland founded in 2014. They are built to run on an ordinary laptop, so rigorous analysis does not need a data centre.</p>
-            <ul class="tools">
-              <li data-tool="0"><a href="https://github.com/autonomio/talos"><b>Talos</b><span>hyperparameter experiments for deep learning</span></a></li>
-              <li data-tool="1"><a href="https://github.com/autonomio/Milfoil"><b>Milfoil</b><span>multi-solver evidence profiles for claims</span></a></li>
-              <li data-tool="2"><a href="https://github.com/autonomio/canary"><b>Canary</b><span>cited research and repeatable revisions</span></a></li>
-              <li data-tool="3"><a href="https://github.com/autonomio/poise"><b>Poise</b><span>self-hosted workspaces for every researcher</span></a></li>
-              <li data-tool="4"><a href="https://github.com/autonomio/resolvent"><b>Resolvent</b><span>a governed world model of findings and open questions</span></a></li>
-              <li data-tool="5"><a href="https://github.com/autonomio/galley"><b>Galley</b><span>a calm Markdown writing surface</span></a></li>
-            </ul>
-            <p class="tool-log" aria-hidden="true"><span class="tool-log-name">talos</span><span class="tool-log-text"></span><span class="tool-log-caret"></span></p>
-            <p class="tooling-links"><a href="https://autonom.io">autonom.io</a><a href="https://github.com/autonomio">github.com/autonomio</a></p>
+          <div>
+            <p>Every project runs on the method that science itself relies on. Your question becomes a hypothesis, and the hypothesis has to survive real data before it reaches your desk. Hand-picked specialists ask the hard questions, AI tools do the heavy lifting, and you get evidence far faster than traditional research can deliver it.</p>
+            <p>When the evidence says no, we rethink and go again, before a wrong assumption becomes an expensive decision.</p>
+            <a class="btn btn-primary" href="approach.html">See how a project runs</a>
           </div>
         </div>
       </div>
@@ -472,7 +418,7 @@
         <h2>Explore</h2>
         <ul>
           <li><a href="services.html">Services</a></li>
-          <li><a href="#approach">Approach</a></li>
+          <li><a href="approach.html">Approach</a></li>
           <li><a href="#research">Research &amp; media</a></li>
           <li><a href="#blog">Blog</a></li>
         </ul>
@@ -510,12 +456,10 @@
     </div>
   </footer>
 
-  <script src="js/network.js?v=2026-12-23b" defer></script>
-  <script src="js/process.js?v=2026-12-23b" defer></script>
-  <script src="js/worldmodel.js?v=2026-12-23b" defer></script>
-  <script src="js/motto.js?v=2026-12-23b" defer></script>
-  <script src="js/tooling.js?v=2026-12-23b" defer></script>
-  <script src="js/research.js?v=2026-12-23b" defer></script>
-  <script src="js/main.js?v=2026-12-23b" defer></script>
+  <script src="js/network.js?v=2026-12-23c" defer></script>
+  <script src="js/worldmodel.js?v=2026-12-23c" defer></script>
+  <script src="js/motto.js?v=2026-12-23c" defer></script>
+  <script src="js/research.js?v=2026-12-23c" defer></script>
+  <script src="js/main.js?v=2026-12-23c" defer></script>
 </body>
 </html>

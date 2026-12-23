@@ -4,8 +4,9 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 
 ## Structure
 
-- `index.html`: all page content (hero, services introduction, approach, about, research and media, blog, contact)
+- `index.html`: all page content (hero, services and approach introductions, about, research and media, blog, contact)
 - `services.html`: the services, opened from the Services menu item and the buttons on the main page
+- `approach.html`: the method, the six project steps and the Autonomio tools, opened from the Approach menu item and the button on the main page
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops
