@@ -393,6 +393,15 @@ nav a:hover { color: var(--text); }
 .sym-intro p + p { margin-top: 1rem; }
 .sym-intro .tooling-links { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .tooling-links a { color: #f7f7f2; text-underline-offset: 0.3em; text-decoration-color: var(--autonomio); }
+/* "Augmented by Autonomio tooling": the ring turns slowly, the words stay upright */
+.symbiosis .stamp-autonomio { --tone: var(--autonomio); width: 10.5rem; align-self: center; font-family: var(--sans); }
+.stamp-autonomio .stamp-big { font-size: 1rem; }
+.stamp-autonomio .stamp-small { max-width: none; font-size: 0.68rem; }
+.stamp-autonomio svg { animation: stamp-spin 48s linear infinite; transition: none; }
+.stamp-autonomio:hover svg { transform: rotate(-12deg); }
+@keyframes stamp-spin { from { transform: rotate(-12deg); } to { transform: rotate(348deg); } }
+@media (prefers-reduced-motion: reduce) { .stamp-autonomio svg { animation: none; } }
+@media (min-width: 1101px) { .sym-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; column-gap: clamp(2rem, 3.5vw, 3rem); } }
 @media (max-width: 860px) { .sym-head { grid-template-columns: 1fr; } }
 
 /* approach.html: the Autonomio workflow in step with the diagram (js/workflow.js) */
