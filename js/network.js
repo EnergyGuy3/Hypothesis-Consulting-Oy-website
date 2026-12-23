@@ -3,8 +3,9 @@
    network's left. The network reads it line by line, runs it through its
    layers (with drifting weights, feedback loops and a training cycle) and
    writes the meaning out in plain English on its right.
-   Every formula is a valid inference, except the third, which correctly
-   states that an inference is NOT valid (⊬).
+   Every formula with ⊢ is a valid inference; the ones with ⊬ correctly
+   state that an inference is NOT valid. The English reading of each one
+   must stay true to its formula.
    The animation pauses when the hero is off screen or the tab is hidden,
    and draws a single still frame for people who prefer reduced motion. */
 
@@ -27,17 +28,39 @@
   const GRID_G_PER_KWH = 26;
 
   // Premises, conclusion (null for a plain statement) and the English reading.
+  // Keep each line to 11 characters: the longest one sets the width of the
+  // formula column, and with it the room left for the network on phones.
   const PAIRS = [
     { lines: ["H → E", "¬E"], concl: "⊢ ¬H",
       text: "If the hypothesis implies the evidence and the evidence is absent, the hypothesis is false." },
+    { lines: ["¬W(s)"], concl: "⊢ ¬∀x W(x)",
+      text: "One black swan is enough to refute the claim that all swans are white." },
+    { lines: ["S ∨ T", "S → A", "T → A"], concl: "⊢ A",
+      text: "If both possible scenarios call for the same action, you can act without knowing which will occur." },
     { lines: ["(H ∧ A) → E", "¬E"], concl: "⊢ ¬H ∨ ¬A",
       text: "When a prediction fails, either the hypothesis or an assumption behind it is wrong." },
+    { lines: ["Cor(x, y)"], concl: "⊬ Cau(x, y)",
+      text: "That two things move together does not prove that one causes the other." },
+    { lines: ["A ∨ B", "¬A"], concl: "⊢ B",
+      text: "If one of two explanations must hold and the first is ruled out, the second is true." },
     { lines: ["H → E", "E"], concl: "⊬ H",
       text: "A prediction that comes true does not prove the hypothesis." },
+    { lines: ["A → B", "A → ¬B"], concl: "⊢ ¬A",
+      text: "If an assumption leads to a contradiction, the assumption is wrong." },
+    { lines: ["W(a)", "W(b)"], concl: "⊬ ∀x W(x)",
+      text: "Seeing two white swans does not prove that all swans are white." },
     { lines: ["D → I", "I → V"], concl: "⊢ D → V",
       text: "If data brings insight and insight brings value, then data brings value." },
+    { lines: ["H → E", "¬H"], concl: "⊬ ¬E",
+      text: "Even a false hypothesis can make a prediction that comes true." },
+    { lines: ["F → S"], concl: "⊢ ¬S → ¬F",
+      text: "If fire always makes smoke, then no smoke means no fire." },
     { lines: ["∀c (C(c) →", "∃e S(e, c))"], concl: null,
       text: "Every claim we make is supported by some piece of evidence." },
+    { lines: ["¬(A ∧ B)"], concl: "⊢ ¬A ∨ ¬B",
+      text: "If two claims cannot both be true, at least one of them is false." },
+    { lines: ["¬□H"], concl: "⊢ ◇¬H",
+      text: "If a hypothesis is not certain to be true, it may still be false." },
   ];
   const SYMS = "∀∃¬∧∨→⊢⊬⊨≡∴□◇∈⊂";
   const LETTERS = "abcdefghijklmnopqrstuvwxyz";
@@ -81,7 +104,8 @@
   let pointer = { x: -1e4, y: -1e4 };
 
   const state = { epoch: 0, loss: 0.92, val: 0.946, ci: 0.051, energy: 0, phase: 0, clock: 0 };
-  const dec = { i: 0, t: 0, typed: 0, resolved: 0 };
+  // Every visit starts from a random example and goes through the list from there.
+  const dec = { i: Math.floor(Math.random() * PAIRS.length), t: 0, typed: 0, resolved: 0 };
 
   // ---------- Layout ----------
   function wrapText(text, width) {
