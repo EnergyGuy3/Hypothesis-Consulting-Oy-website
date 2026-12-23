@@ -104,7 +104,8 @@
   let pointer = { x: -1e4, y: -1e4 };
 
   const state = { epoch: 0, loss: 0.92, val: 0.946, ci: 0.051, energy: 0, phase: 0, clock: 0 };
-  const dec = { i: 0, t: 0, typed: 0, resolved: 0 };
+  // Every visit starts from a random example and goes through the list from there.
+  const dec = { i: Math.floor(Math.random() * PAIRS.length), t: 0, typed: 0, resolved: 0 };
 
   // ---------- Layout ----------
   function wrapText(text, width) {
