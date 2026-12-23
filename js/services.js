@@ -464,7 +464,64 @@
     }
   }
 
-  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup, grant };
+  /* ---------- 11. Agentic development: agents join the tools the team already has, and work flows faster ---------- */
+  function agents(ctx, w, h, t) {
+    const cyc = 8, u = t % cyc;
+    const out = ease(u / 0.4) * (1 - ease((u - 7.2) / 0.7));   // fades in and out around the loop
+    const dock = (i) => ease((u - 1.4 - i * 0.15) / 0.6);      // agent i settles on its tool
+    const xs = [0.14, 0.38, 0.62, 0.86], y = h * 0.7, s = Math.min(w * 0.065, h * 0.17);
+    const px = w * 0.5, py = h * 0.17, r = h * 0.075;
+    // the pipeline
+    ctx.strokeStyle = rgba(C.muted, 0.4 * out); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    // the work: one slow task at first, a steady stream once the agents are in place
+    const lead = u < 2 ? 0.05 + u * 0.1 : 0.25 + (u - 2) * 0.42;
+    for (let i = 0; i < 14; i++) {
+      const p = lead - i * 0.14;
+      if (p < 0 || p > 1 || (i > 0 && u < 2)) continue;
+      ctx.fillStyle = rgba(C.leaf, out);
+      ctx.beginPath(); ctx.arc(p * w, y, 2.8, 0, Math.PI * 2); ctx.fill();
+    }
+    // the tools they already have: backlog, code, tests, release
+    xs.forEach((fx, i) => {
+      const x = fx * w, d = dock(i);
+      ctx.fillStyle = v("--night", "#0d1b1e"); ctx.fillRect(x - s, y - s, s * 2, s * 2);
+      ctx.strokeStyle = rgba(C.text, lerp(0.5, 0.9, d) * out); ctx.lineWidth = 1.3;
+      ctx.strokeRect(x - s, y - s, s * 2, s * 2);
+      const g = s * 0.5;
+      ctx.beginPath();
+      if (i === 0) for (const k of [-1, 0, 1]) { ctx.moveTo(x - g, y + k * g * 0.8); ctx.lineTo(x + g, y + k * g * 0.8); }
+      if (i === 1) {
+        ctx.moveTo(x - g * 0.4, y - g * 0.8); ctx.lineTo(x - g * 1.2, y); ctx.lineTo(x - g * 0.4, y + g * 0.8);
+        ctx.moveTo(x + g * 0.4, y - g * 0.8); ctx.lineTo(x + g * 1.2, y); ctx.lineTo(x + g * 0.4, y + g * 0.8);
+      }
+      if (i === 2) { ctx.moveTo(x - g, y); ctx.lineTo(x - g * 0.25, y + g * 0.7); ctx.lineTo(x + g, y - g * 0.7); }
+      if (i === 3) {
+        ctx.moveTo(x, y + g); ctx.lineTo(x, y - g);
+        ctx.moveTo(x - g * 0.8, y - g * 0.2); ctx.lineTo(x, y - g); ctx.lineTo(x + g * 0.8, y - g * 0.2);
+      }
+      ctx.stroke();
+      // the agent leaves the developer's side, docks on the tool and stays in touch
+      if (d > 0) {
+        const ax = lerp(px, x, d), ay = lerp(py + r * 3, y - s, d);
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = rgba(C.signal, 0.5 * d * out); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(px, py + r * 3); ctx.lineTo(ax, ay); ctx.stroke();
+        ctx.setLineDash([]);
+        const pulse = 0.5 + 0.5 * Math.sin(t * 4 + i * 1.3);
+        ctx.fillStyle = rgba(C.signal, 0.2 * pulse * d * out);
+        ctx.beginPath(); ctx.arc(ax, ay, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = rgba(C.signal, out);
+        ctx.beginPath(); ctx.arc(ax, ay, 3.4, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    // the developer, who stays in charge
+    ctx.strokeStyle = rgba(C.amber, out); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(px, py - r * 0.4, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py + r * 2.7, r * 1.9, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+  }
+
+  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup, grant, agents };
 
   const items = canvases.map((c) => ({ c, ctx: c.getContext("2d"), fn: VIZ[c.dataset.viz], w: 0, h: 0, on: false }));
   function size() {
