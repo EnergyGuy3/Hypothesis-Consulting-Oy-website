@@ -4,15 +4,15 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 
 ## Structure
 
-- `index.html`: all page content (hero, services and approach introductions, about, research and media, blog, contact)
+- `index.html`: all page content (hero, services and approach introductions, Autonomio, about, research and media, blog, contact)
 - `services.html`: the services, opened from the Services menu item and the buttons on the main page
-- `approach.html`: the method, the six project steps and the Autonomio tools, opened from the Approach menu item and the button on the main page
+- `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops
 - `js/services.js`: one small canvas animation per service (including the mentoring exchange that flips direction, the startup team that forms and grows, the grant application written until it clears the funding threshold, the agents that join a development team's existing tools, and the papers screened and mapped into a review)
 - `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
-- `js/tooling.js`: the Autonomio credit, stepping through the tools with an illustrative log line (pauses off screen, still for reduced motion)
+- `js/symbiosis.js`: the Autonomio section on the main page: two pixel strands (our people, Autonomio's tools) weave through six stages and light each tool (pauses off screen, still for reduced motion)
 - `js/research.js`: filters for the research and media list, and its citation bars
 - `js/main.js`: header and footer behaviour
 - `blog/posts/*.md`: blog posts in Markdown; `blog/*.html` are generated from them
