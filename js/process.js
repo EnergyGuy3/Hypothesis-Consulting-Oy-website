@@ -29,7 +29,7 @@
   const items = [...list.querySelectorAll("li")];
   const names = items.map((li) => li.querySelector("button").textContent.replace(/^\d+/, "").trim());
   const N = names.length; // 6 states on the ring
-  const CX = 320, CY = 300, R = 205, NODE = 56;
+  const CX = 320, CY = 300, R = 205, NODE = 64;
   const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / N;
   const pos = (i, r = R) => [CX + r * Math.cos(ang(i)), CY + r * Math.sin(ang(i))];
   const toward = (a, b, d) => {
@@ -62,7 +62,7 @@
   const addEdge = (key, d, cls = "", mk = "arr") => (edges[key] = el("path", { d, class: "edge " + cls, "marker-end": `url(#${mk})` }, gEdges));
   const label = (x, y, lines, anchor = "middle") => {
     const t = el("text", { x: f(x), y: f(y), class: "edge-label", "text-anchor": anchor }, gLabels);
-    lines.forEach((s, i) => (el("tspan", { x: f(x), dy: i ? 19 : 0 }, t).textContent = s));
+    lines.forEach((s, i) => (el("tspan", { x: f(x), dy: i ? 21 : 0 }, t).textContent = s));
   };
 
   // Ring: i -> i+1
@@ -104,9 +104,10 @@
     label(c[0] - 10, c[1] + 30, ["more data"]);
   }
   // Auxiliary assumptions feed the prediction
-  const AUXP = [CX + 250, CY + 250];
+  const AUX_R = 48;
+  const AUXP = [CX + 264, CY + 244];
   {
-    const a = toward(AUXP, pos(S.PRED), 40), b = toward(pos(S.PRED), AUXP, NODE + 8);
+    const a = toward(AUXP, pos(S.PRED), AUX_R), b = toward(pos(S.PRED), AUXP, NODE + 8);
     addEdge(`${S.AUX}-${S.PRED}`, `M${f(a[0])} ${f(a[1])} L ${f(b[0])} ${f(b[1])}`, "aux");
   }
 
@@ -124,7 +125,7 @@
   });
   {
     const g = el("g", { class: "node aux", transform: `translate(${f(AUXP[0])} ${f(AUXP[1])})` }, gNodes);
-    el("circle", { r: 40, class: "disc" }, g);
+    el("circle", { r: AUX_R, class: "disc" }, g);
     const t = el("text", { y: -3, class: "node-aux" }, g);
     el("tspan", { x: 0, dy: 0 }, t).textContent = "auxiliary";
     el("tspan", { x: 0, dy: 16 }, t).textContent = "assumptions";
@@ -132,6 +133,8 @@
 
   // ---------- state & list ----------
   function setActive(i) {
+    // The Autonomio workflow below the diagram follows along (js/workflow.js).
+    document.dispatchEvent(new CustomEvent("approach:step", { detail: i }));
     nodes.forEach((n, k) => n.classList.toggle("active", k === i));
     items.forEach((li, k) => {
       li.classList.toggle("active", k === i);
@@ -192,7 +195,7 @@
   function pulse(i, color) {
     const [x, y] = nodePos[i];
     const c = el("circle", { cx: f(x), cy: f(y), r: NODE, fill: "none", stroke: color, "stroke-width": 2 }, gPulses);
-    pulses.push({ c, t: 0, r0: i === S.AUX ? 40 : NODE });
+    pulses.push({ c, t: 0, r0: i === S.AUX ? AUX_R : NODE });
   }
 
   jump = (i) => {
@@ -254,10 +257,16 @@
   function start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
+  // Run while either the diagram or the workflow that follows it is on screen.
   let inView = false;
-  new IntersectionObserver((e) => {
-    inView = e[0].isIntersecting;
+  const visible = new Set();
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    inView = visible.size > 0;
     inView && !document.hidden ? start() : stop();
-  }, { threshold: 0.2 }).observe(svg);
+  }, { threshold: 0.2 });
+  watcher.observe(svg);
+  const follower = document.querySelector(".workflow");
+  if (follower) watcher.observe(follower);
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : inView && start()));
 })();

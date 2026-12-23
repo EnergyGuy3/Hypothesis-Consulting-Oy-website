@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.bunny.net">
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-23d">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:400,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-23e">
   <link rel="canonical" href="https://hypothesisconsulting.fi/approach.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hypothesisconsulting.fi/approach.html">
@@ -66,7 +66,7 @@
       </div>
     </section>
 
-    <!-- STEPS (js/process.js) -->
+    <!-- STEPS (js/process.js) with the AUTONOMIO workflow in step (js/workflow.js) -->
     <section class="section approach" id="steps" aria-labelledby="steps-title">
       <div class="wrap">
         <div class="section-head">
@@ -78,36 +78,67 @@
         </div>
         <div class="machine">
           <figure class="machine-diagram" aria-hidden="true">
-            <svg id="loop" viewBox="0 0 660 620"></svg>
+            <svg id="loop" viewBox="26 22 610 576"></svg>
           </figure>
+          <!-- The Autonomio workflow, in step with the diagram above (js/workflow.js).
+               The full text about Autonomio is on the main page. -->
+          <div class="workflow" role="group" aria-label="The Autonomio tools behind each step">
+            <canvas class="workflow-wires" aria-hidden="true"></canvas>
+            <p class="workflow-key"><span class="key-team">Our team</span><span class="key-tools">Autonomio&#8217;s tools</span></p>
+            <ol class="workflow-steps">
+              <li><button type="button" aria-label="Step 1, Observation"><span class="state-n">1</span></button></li>
+              <li><button type="button" aria-label="Step 2, Hypothesis"><span class="state-n">2</span></button></li>
+              <li><button type="button" aria-label="Step 3, Team"><span class="state-n">3</span></button></li>
+              <li><button type="button" aria-label="Step 4, Prediction"><span class="state-n">4</span></button></li>
+              <li><button type="button" aria-label="Step 5, Experiment"><span class="state-n">5</span></button></li>
+              <li><button type="button" aria-label="Step 6, Decision"><span class="state-n">6</span></button></li>
+            </ol>
+            <div class="workflow-body">
+              <canvas class="workflow-weave" aria-hidden="true"></canvas>
+              <ol class="workflow-tools">
+                <li class="workflow-tool"><span class="workflow-slot" aria-hidden="true"></span><span class="workflow-name">Milfoil</span></li>
+                <li class="workflow-tool"><span class="workflow-slot" aria-hidden="true"></span><span class="workflow-name">Canary</span></li>
+                <li class="workflow-tool"><span class="workflow-slot" aria-hidden="true"></span><span class="workflow-name">Poise</span></li>
+                <li class="workflow-tool"><span class="workflow-slot" aria-hidden="true"></span><span class="workflow-name">Talos</span></li>
+                <li class="workflow-tool"><span class="workflow-slot" aria-hidden="true"></span><span class="workflow-name">Galley</span></li>
+              </ol>
+            </div>
+            <div class="workflow-world">
+              <canvas class="workflow-roots" aria-hidden="true"></canvas>
+              <span class="workflow-globe" aria-hidden="true"></span>
+              <div class="workflow-world-text">
+                <p class="workflow-caption">Every step runs on Autonomio&#8217;s tools.</p>
+                <p>All findings feed one world model. <a href="index.html#autonomio">More about Autonomio</a></p>
+              </div>
+            </div>
+          </div>
           <ol class="states">
             <li data-state="0" class="active">
               <button type="button" aria-expanded="true"><span class="state-n">1</span>Observation</button>
-              <p>Every project starts from what you already see: your data, your market, your pain points. From these particulars we reason inductively towards a question worth testing, and AI-assisted literature review shows what is already known.</p>
+              <p>Every project starts from what you already see: your data, your market, your pain points. From these particulars <span class="by-team">we reason inductively towards a question worth testing</span>, and <span class="by-tools">AI-assisted literature review shows what is already known</span>.</p>
             </li>
             <li data-state="1">
               <button type="button" aria-expanded="false"><span class="state-n">2</span>Hypothesis</button>
-              <p>We state plainly what we expect to find, so the work has a clear target and a clear way to be wrong.</p>
+              <p><span class="by-team">We state plainly what we expect to find</span>, so the work has a clear target and a clear way to be wrong.</p>
             </li>
             <li data-state="2">
               <button type="button" aria-expanded="false"><span class="state-n">3</span>Team</button>
-              <p>For every task we hand-pick a dream team from our pool of top specialists and freelance researchers, and your own specialists can join it too. Each question is tackled by people who know both the field and your business inside out.</p>
+              <p>For every task <span class="by-team">we hand-pick a dream team from our pool of top specialists and freelance researchers</span>, and your own specialists can join it too. Each question is tackled by people who know both the field and your business inside out.</p>
             </li>
             <li data-state="3">
               <button type="button" aria-expanded="false"><span class="state-n">4</span>Prediction</button>
-              <p>With logic and the team&#8217;s domain knowledge, we deduce what we should observe if the hypothesis holds. Our auxiliary assumptions are written down, not hidden, and we build the software instruments to measure it all.</p>
+              <p>With logic and the team&#8217;s domain knowledge, <span class="by-team">we deduce what we should observe if the hypothesis holds</span>. Our auxiliary assumptions are written down, not hidden, and we build <span class="by-tools">the software instruments to measure it all</span>.</p>
             </li>
             <li data-state="4">
               <button type="button" aria-expanded="false"><span class="state-n">5</span>Experiment</button>
-              <p>Reproducible experiments and analyses put the prediction to the test. Need more data? We go round again. Rejected? Back to the observations, remembering that an assumption may be the culprit.</p>
+              <p><span class="by-tools">Reproducible experiments and analyses</span> put the prediction to the test. Need more data? <span class="by-team">We go round again.</span> Rejected? Back to the observations, remembering that an assumption may be the culprit.</p>
             </li>
             <li data-state="5">
               <button type="button" aria-expanded="false"><span class="state-n">6</span>Decision</button>
-              <p>Corroborated and tested further, the result becomes a short, defensible recommendation with the numbers and verified citations behind it, ready for your board, your customers, your policymakers or a journal.</p>
+              <p>Corroborated and tested further, the result becomes <span class="by-team">a short, defensible recommendation</span> with the numbers and <span class="by-tools">verified citations</span> behind it, ready for your board, your customers, your policymakers or a journal.</p>
             </li>
           </ol>
         </div>
-        <p class="approach-tools">The AI tools behind these steps come from Autonomio, a non-profit research laboratory we live in symbiosis with. <a href="index.html#autonomio">See how we work together</a></p>
       </div>
     </section>
 
@@ -176,7 +207,8 @@
     </div>
   </footer>
 
-  <script src="js/process.js?v=2026-12-23d" defer></script>
-  <script src="js/main.js?v=2026-12-23d" defer></script>
+  <script src="js/process.js?v=2026-12-23e" defer></script>
+  <script src="js/workflow.js?v=2026-12-23e" defer></script>
+  <script src="js/main.js?v=2026-12-23e" defer></script>
 </body>
 </html>
