@@ -413,7 +413,58 @@
     }
   }
 
-  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup };
+  /* ---------- 10. Grant applications: the draft is written until every criterion clears the bar ---------- */
+  function grant(ctx, w, h, t) {
+    const cyc = 6.5, u = t % cyc;
+    const out = 1 - ease((u - 5.7) / 0.7);            // everything fades before the loop restarts
+    // the application, written line by line in three sections
+    const dx = w * 0.08, dy = h * 0.07, dw = w * 0.33, dh = h * 0.86;
+    ctx.strokeStyle = rgba(C.text, 0.5 * out); ctx.lineWidth = 1;
+    ctx.strokeRect(dx + 0.5, dy + 0.5, dw, dh);
+    const widths = [0.45, 0.9, 0.72, 0.5, 0.86, 0.94, 0.4, 0.9, 0.62];   // a short heading, then two lines
+    const written = clamp((u - 0.2) / 2.1) * widths.length;
+    ctx.lineCap = "round";
+    let pen = null;
+    widths.forEach((lw, i) => {
+      const f = clamp(written - i);
+      if (f <= 0) return;
+      const x = dx + 9, y = dy + dh * (0.12 + i * 0.085 + Math.floor(i / 3) * 0.045), len = (dw - 18) * lw * f;
+      const head = i % 3 === 0;
+      ctx.strokeStyle = head ? rgba(C.signal, 0.95 * out) : rgba(C.muted, 0.75 * out);
+      ctx.lineWidth = head ? 3 : 2;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
+      if (f < 1) pen = [x + len, y];
+    });
+    ctx.lineCap = "butt";
+    if (pen) {
+      ctx.strokeStyle = C.amber; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pen[0] + 2, pen[1]); ctx.lineTo(pen[0] + 10, pen[1] - 10); ctx.stroke();
+    }
+    // the evaluation: one bar per section, against the funding threshold
+    const x0 = w * 0.5, x1 = w * 0.8, bar = lerp(x0, x1, 0.7);
+    const scores = [0.92, 0.84, 0.96];
+    scores.forEach((s, i) => {
+      const y = h * (0.26 + i * 0.24), th = h * 0.09;
+      const val = s * ease((written - i * 3) / 3);
+      ctx.fillStyle = rgba(C.muted, 0.2 * out); ctx.fillRect(x0, y - th / 2, x1 - x0, th);
+      ctx.fillStyle = rgba(val >= 0.7 ? C.leaf : C.signal, 0.9 * out);
+      ctx.fillRect(x0, y - th / 2, (x1 - x0) * val, th);
+    });
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = rgba(C.amber, 0.9 * out); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(bar, h * 0.12); ctx.lineTo(bar, h * 0.88); ctx.stroke();
+    ctx.setLineDash([]);
+    // all three above the threshold: ready to submit
+    const done = ease((u - 2.35) / 0.4);
+    if (done > 0) {
+      const cx = w * 0.91, cy = h * 0.5, r = Math.min(w * 0.06, h * 0.17) * lerp(1.5, 1, done);
+      ctx.fillStyle = rgba(C.leaf, 0.16 * done * out); ctx.strokeStyle = rgba(C.leaf, done * out); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - r * 0.45, cy); ctx.lineTo(cx - r * 0.1, cy + r * 0.35); ctx.lineTo(cx + r * 0.5, cy - r * 0.35); ctx.stroke();
+    }
+  }
+
+  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup, grant };
 
   const items = canvases.map((c) => ({ c, ctx: c.getContext("2d"), fn: VIZ[c.dataset.viz], w: 0, h: 0, on: false }));
   function size() {
