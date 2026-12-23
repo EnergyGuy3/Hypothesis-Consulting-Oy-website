@@ -26,7 +26,8 @@
   const OURS = "#8dc73f", OURS_LIT = "#d3f0a4";
   const THEIRS = "#9fb7d9", THEIRS_LIT = "#eef4fc";
   const HEAD = "#f7f7f2", ASLEEP = "#55646b", ASLEEP_DEEP = "#38474c";
-  const PIPE = "#34494f", SEA = "#4f7fcb", SEA_ASLEEP = "#21343a", LAND_ASLEEP = "#30454a";
+  // The wires from the steps are ours (green when used); the pipes to the globe are the tools' (blue).
+  const PIPE = "#34494f", TOOL_PIPE = "#4d6480", SEA = "#4f7fcb", SEA_ASLEEP = "#21343a", LAND_ASLEEP = "#30454a";
   const INK = {
     y: "#f2c14b", o: "#e58a34", r: "#de5438", t: "#35b8a6", b: "#6d9be6",
     p: "#e88fb0", g: "#8dc73f", w: "#f7f7f2", k: "#12262a",
@@ -231,7 +232,7 @@
 
   function paintWorld() {
     wtx.clearRect(0, 0, wcols, wrows);
-    wtx.fillStyle = PIPE;
+    wtx.fillStyle = TOOL_PIPE;
     const left = Math.min(gx, ...taps);
     taps.forEach((x) => wtx.fillRect(x, 0, 1, bus));
     wtx.fillRect(left, bus, Math.max(gx, ...taps) - left + 1, 1);
@@ -293,7 +294,14 @@
     step = i;
     const [uses, text] = STEPS[i];
     buttons.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
-    caption.textContent = text;
+    // Tool names carry the tools' colour, as in the legend.
+    caption.replaceChildren(...text.split(/(Milfoil|Canary|Poise|Talos|Galley)/).map((part, k) => {
+      if (k % 2 === 0) return part;
+      const name = document.createElement("span");
+      name.className = "by-tools";
+      name.textContent = part;
+      return name;
+    }));
     linked = new Set(still.matches ? uses : []);
     signals = still.matches ? [] : uses.map((k) => ({ i: k, d: 0 }));
     rest = 0; turn = 0;
