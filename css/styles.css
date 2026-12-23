@@ -531,7 +531,7 @@ nav a:hover { color: var(--text); }
 }
 
 /* ---------- Research and media ---------- */
-/* World model: services fed by fields of knowledge */
+/* Team model: services and the experts a typical team brings together */
 .world-model {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1fr);
   gap: 2rem; align-items: center; margin: 0 0 1rem;
@@ -561,6 +561,7 @@ nav a:hover { color: var(--text); }
 .wm-dot[data-n="5"] { --c: #f29b8b; }
 .wm-dot[data-n="6"] { --c: var(--text); }
 .wm-dot[data-n="7"] { --c: #f6d27a; }
+.wm-dot[data-n="8"] { --c: #8fb8f0; }
 .wm-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding: 2rem 0; }
 .wm-core::before {
   content: ""; position: absolute; top: 50%; left: 50%; width: min(26rem, 100%); aspect-ratio: 1;
@@ -583,6 +584,8 @@ nav a:hover { color: var(--text); }
   transition: opacity 0.2s, border-color 0.2s;
 }
 .wm-field.on { opacity: 1; border-color: var(--leaf); }
+.wm-field-any { border-style: dashed; }
+.wm-field-any .wm-dot { border-color: var(--leaf); color: var(--leaf); }
 .wm-field .wm-dot { margin-top: 0.1rem; flex-shrink: 0; }
 .wm-field b { display: block; font-size: 0.92rem; font-weight: 600; }
 .wm-field div span { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.4; margin-top: 0.1rem; }
@@ -593,6 +596,7 @@ nav a:hover { color: var(--text); }
   .wm-core::before { display: none; }
   .wm-disc { width: 11rem; }
 }
+@media (max-width: 560px) { .wm-core { flex-direction: column; gap: 0.9rem; } }
 .pub-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
 .pub-filters button {
   font: inherit; font-size: 0.88rem; color: var(--muted); background: none; cursor: pointer;
@@ -635,6 +639,34 @@ a.pub-title:hover { text-decoration-color: var(--leaf); }
   .pub-cites { grid-column: 2; justify-self: start; width: 9rem; text-align: left; }
   .pub-cites::after { left: 0; right: auto; }
 }
+
+/* One button per person; opens that person's own publications */
+.person-pubs { border: 1px solid var(--line); border-radius: 14px; background: var(--night-2); }
+.person-pubs + .person-pubs { margin-top: 1rem; }
+.person-pubs summary {
+  display: flex; align-items: center; gap: 0.4rem 1.1rem; padding: 0.9rem 1.25rem;
+  cursor: pointer; list-style: none; border-radius: 14px;
+}
+.person-pubs summary::-webkit-details-marker { display: none; }
+.person-pubs summary::after {
+  content: ""; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0.3rem 0 0; flex-shrink: 0;
+  border: solid var(--leaf); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s;
+}
+.person-pubs[open] summary::after { transform: rotate(225deg); margin-top: 0.3rem; }
+.person-pubs summary:hover .person-pubs-name { color: var(--leaf); }
+.person-pubs summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.person-pubs img { width: 3.25rem; height: 3.25rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.person-pubs-name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+.person-pubs-count { margin-left: auto; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.person-pubs .pubs, .person-pubs .pub-note { margin-inline: 1.25rem; }
+.person-pubs .pub-note { margin-bottom: 1.25rem; }
+@media (max-width: 480px) {
+  .person-pubs summary { flex-wrap: wrap; position: relative; padding-right: 3rem; }
+  .person-pubs summary::after { position: absolute; right: 1.25rem; top: 50%; }
+  .person-pubs-name { flex: 1; }
+  .person-pubs-count { margin-left: 4.35rem; flex-basis: 100%; margin-top: -1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .person-pubs summary::after { transition: none; } }
 
 /* ---------- Blog ---------- */
 .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
