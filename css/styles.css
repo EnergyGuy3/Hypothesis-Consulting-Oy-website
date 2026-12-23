@@ -586,7 +586,6 @@ nav a:hover { color: var(--text); }
 .wm-field .wm-dot { margin-top: 0.1rem; flex-shrink: 0; }
 .wm-field b { display: block; font-size: 0.92rem; font-weight: 600; }
 .wm-field div span { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.4; margin-top: 0.1rem; }
-.wm-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 2.5rem; }
 @media (prefers-reduced-motion: reduce) { .wm-field { transition: none; } }
 @media (max-width: 1000px) {
   .world-model { grid-template-columns: 1fr; gap: 1.5rem; }

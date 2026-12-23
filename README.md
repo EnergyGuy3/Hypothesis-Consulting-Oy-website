@@ -4,9 +4,10 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 
 ## Structure
 
-- `index.html`: all page content (hero, services and approach introductions, Autonomio, about, research and media, blog, contact)
+- `index.html`: all page content (hero, services and approach introductions, Autonomio, about, blog, contact)
 - `services.html`: the services, opened from the Services menu item and the buttons on the main page
 - `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
+- `research.html`: the world model (services and the fields of knowledge behind them) and the list of articles, media and talks, opened from the Research & media menu item
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops; announces each step so that the Autonomio workflow below it follows
@@ -47,7 +48,7 @@ Run the tests with `python -m pytest tests`.
 
 ## Research list
 
-The research and media list in `index.html` comes from the research portfolio of 2026-11-02. Citation counts are from OpenAlex (December 2026); update them now and then, together with the bar widths (`--cites`, citations divided by those of the most cited article).
+The research and media list in `research.html` comes from the research portfolio of 2026-11-02. Citation counts are from OpenAlex (December 2026); update them now and then, together with the bar widths (`--cites`, citations divided by those of the most cited article).
 
 ## Placeholders to replace
 
