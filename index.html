@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500|finlandica:400,500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-23i">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-23j">
   <!-- Research & media used to be a section here; send old #research links to its page -->
   <script>if (location.hash === "#research") location.replace("research.html");</script>
   <link rel="canonical" href="https://hypothesisconsulting.fi/">
@@ -139,23 +139,23 @@
       </div>
     </section>
 
-    <!-- MOTTO: a popular paraphrase of Kant, not a verbatim quotation, so it is credited "after Kant".
+    <!-- MOTTO: Nietzsche, Beyond Good and Evil, section 43, in Walter Kaufmann's translation.
          The animation (js/motto.js) is an illustration, not a real model. -->
-    <section class="motto" aria-label="Our motto">
+    <section class="motto" aria-label="Quotation from Friedrich Nietzsche">
       <div class="wrap motto-inner">
         <figure class="motto-quote">
-          <blockquote><p>Do the right thing because it is right.</p></blockquote>
-          <figcaption>Our motto, after Immanuel Kant&#8217;s ethics of duty</figcaption>
+          <blockquote><p>In the end it must be as it is and always has been: great things remain for the great, abysses for the profound, nuances and shudders for the refined, and, in brief, all that is rare for the rare.</p></blockquote>
+          <figcaption>Friedrich Nietzsche, <cite>Beyond Good and Evil</cite>, section 43, translated by Walter Kaufmann</figcaption>
         </figure>
-        <figure class="kant" aria-label="Animation: a portrait of Immanuel Kant emerges from noise while a classifier identifies him">
-          <canvas id="kant" width="480" height="480" aria-hidden="true"></canvas>
-          <div class="kant-panel" aria-hidden="true">
-            <p id="kant-step">Denoising: step 0 of 50</p>
+        <figure class="denoise" aria-label="Animation: a portrait of Friedrich Nietzsche emerges from noise while a classifier identifies him">
+          <canvas id="denoise" width="480" height="480" aria-hidden="true"></canvas>
+          <div class="denoise-panel" aria-hidden="true">
+            <p id="denoise-step">Denoising: step 0 of 50</p>
             <ol class="classifier">
-              <li data-k="kant"><span>Immanuel Kant</span><b>0%</b><i></i></li>
-              <li data-k="newton"><span>Isaac Newton</span><b>0%</b><i></i></li>
-              <li data-k="voltaire"><span>Voltaire</span><b>0%</b><i></i></li>
-              <li data-k="smith"><span>Adam Smith</span><b>0%</b><i></i></li>
+              <li data-k="nietzsche"><span>Friedrich Nietzsche</span><b>0%</b><i></i></li>
+              <li data-k="schopenhauer"><span>Arthur Schopenhauer</span><b>0%</b><i></i></li>
+              <li data-k="wagner"><span>Richard Wagner</span><b>0%</b><i></i></li>
+              <li data-k="dostoevsky"><span>Fyodor Dostoevsky</span><b>0%</b><i></i></li>
             </ol>
           </div>
           <figcaption>An illustration of generative AI: the portrait is denoised step by step while a classifier grows more certain who it shows.</figcaption>
@@ -259,8 +259,8 @@
     </div>
   </footer>
 
-  <script src="js/network.js?v=2026-12-23i" defer></script>
-  <script src="js/motto.js?v=2026-12-23i" defer></script>
-  <script src="js/main.js?v=2026-12-23i" defer></script>
+  <script src="js/network.js?v=2026-12-23j" defer></script>
+  <script src="js/motto.js?v=2026-12-23j" defer></script>
+  <script src="js/main.js?v=2026-12-23j" defer></script>
 </body>
 </html>
