@@ -155,9 +155,14 @@ nav a:hover { color: var(--text); }
   padding-block: 1.1rem; border-top: 1px solid var(--line);
 }
 .service:last-child { border-bottom: 1px solid var(--line); }
-.service h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.25; }
+.service h2 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.25; }
 .service p { color: var(--muted); max-width: 36rem; font-size: 0.94rem; line-height: 1.55; }
 .service .viz { width: 100%; height: 6rem; }
+.services-full { padding-bottom: clamp(5rem, 11vw, 9rem); }
+/* Main page: a short introduction with a button to services.html */
+.services-teaser { align-items: start; margin-bottom: 0; }
+.services-teaser p + p { margin-top: 1.1rem; }
+.services-teaser .btn { margin-top: 2rem; }
 
 /* Approach: a state machine (diagram built by js/process.js) */
 .approach { background: var(--night-2); }
