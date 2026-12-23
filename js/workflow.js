@@ -114,7 +114,7 @@
   const grown = tools.map(() => (still.matches ? 1 : 0));   // each tool's share of the globe, 0 to 1
   let step = 0, signals = [], linked = new Set(), packets = [], turn = 0, rest = 0;
   let flow = 0, spin = 0, last = 0, raf = 0, seen = false;
-  let cell = 4;
+  const cell = 3;                                           // CSS pixels per drawn pixel
   let cols = 0, rows = 0, edges = [];                       // the weave
   let fcols = 0, frows = 0, ticks = [], drops = [], rail = 0; // steps to tools
   let wcols = 0, wrows = 0, taps = [], gx = 0, gy = 0, gr = 10, bus = 0; // tools to globe
@@ -128,7 +128,6 @@
 
   function measure() {
     const r = slots.map((s) => s.getBoundingClientRect());
-    cell = r[0].width > 100 ? 4 : 3;
     const centres = (list, left) => list.map((q) => Math.round((q.left + q.width / 2 - left) / cell));
 
     const bb = body.getBoundingClientRect();
@@ -326,6 +325,7 @@
     takeStep(step);
   });
 
+  root.classList.add("ready");
   measure();
   takeStep(Math.max(0, states.findIndex((li) => li.classList.contains("active"))));
   document.addEventListener("approach:step", (e) => takeStep(e.detail));

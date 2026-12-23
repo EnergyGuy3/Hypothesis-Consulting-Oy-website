@@ -181,10 +181,12 @@ nav a:hover { color: var(--text); }
 .approach { background: var(--night-2); }
 .machine {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 5rem); align-items: center;
+  gap: 0.75rem clamp(2rem, 5vw, 5rem); align-items: start;
 }
+/* The diagram and the workflow share the left column, so both fit on one screen beside the steps. */
 .machine-diagram { margin: 0; }
-#loop { width: 100%; max-width: 40rem; overflow: visible; }
+.machine .states { grid-column: 2; grid-row: 1 / span 2; }
+#loop { width: 100%; max-width: 21rem; margin-inline: auto; overflow: visible; }
 #loop .edge { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke .3s; }
 #loop .edge.loop { stroke-dasharray: 5 6; stroke: color-mix(in srgb, var(--amber) 45%, var(--line)); }
 #loop .edge.hot { stroke: var(--leaf); }
@@ -196,14 +198,14 @@ nav a:hover { color: var(--text); }
 #loop .edge.good.hot { stroke: var(--leaf); }
 #loop .edge.aux { stroke-dasharray: 2 5; stroke: var(--muted); }
 #loop .node.aux .disc { fill: none; stroke: var(--muted); stroke-dasharray: 3 4; }
-#loop .node-aux { fill: var(--muted); font-family: var(--sans); font-size: 14px; text-anchor: middle; }
-#loop .edge-label { fill: var(--muted); font-family: var(--sans); font-size: 17px; }
+#loop .node-aux { fill: var(--muted); font-family: var(--sans); font-size: 15px; text-anchor: middle; }
+#loop .edge-label { fill: var(--muted); font-family: var(--sans); font-size: 19px; }
 #loop .node { cursor: pointer; }
 #loop .halo { fill: none; stroke: var(--leaf); stroke-width: 1.5; opacity: 0; transition: opacity .4s; }
 #loop .disc { fill: var(--night); stroke: var(--signal); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
 #loop .node:hover .disc { stroke: var(--leaf); }
 #loop .node-n { fill: var(--muted); font-family: var(--mono); font-size: 15px; text-anchor: middle; }
-#loop .node-name { fill: var(--text); font-family: var(--sans); font-weight: 600; font-size: 17px; text-anchor: middle; }
+#loop .node-name { fill: var(--text); font-family: var(--sans); font-weight: 600; font-size: 20px; text-anchor: middle; }
 #loop .node.active .disc { fill: var(--leaf); stroke: var(--leaf); }
 #loop .node.active .halo { opacity: 0.6; }
 #loop .node.active .node-name, #loop .node.active .node-n { fill: var(--night); }
@@ -423,47 +425,43 @@ nav a:hover { color: var(--text); }
 
 /* approach.html: the Autonomio workflow in step with the diagram (js/workflow.js) */
 .workflow {
-  position: relative; grid-column: 1 / -1; order: 1;
+  position: relative;
   font-family: "Finlandica", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 }
 .workflow canvas { position: absolute; left: 0; top: 0; max-width: none; image-rendering: pixelated; pointer-events: none; }
 .workflow ol { list-style: none; margin: 0; padding: 0; display: grid; }
 .workflow .workflow-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.workflow-steps button {
-  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
-  display: grid; justify-items: center; gap: 0.4rem; color: var(--muted); font-size: 1.05rem;
-}
+.workflow-steps button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; justify-items: center; color: var(--muted); }
 .workflow-steps button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-.workflow-steps .state-n { order: 1; }
+.workflow-steps .state-n { width: 1.7rem; height: 1.7rem; }
 .workflow-steps button:hover, .workflow-steps button[aria-current] { color: var(--text); }
 .workflow-steps button[aria-current] .state-n { background: var(--leaf); border-color: var(--leaf); color: var(--night); }
-.workflow-body { position: relative; margin-top: 4.5rem; }
+.workflow-body { position: relative; margin-top: 2.5rem; }
 .workflow .workflow-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }
-.workflow-slot { display: block; height: 8rem; }
-.workflow-name { display: block; margin-top: 0.6rem; font-size: 1.5rem; line-height: 1.2; color: var(--muted); transition: color .3s; }
+.workflow-slot { display: block; height: 4.75rem; }
+.workflow-name { display: block; margin-top: 0.25rem; font-size: 1.1rem; line-height: 1.2; color: var(--muted); transition: color .3s; }
 .workflow-tool.on .workflow-name { color: var(--text); }
 .workflow-world {
-  position: relative; margin-top: 0.75rem; padding-top: 4.5rem;
+  position: relative; margin-top: 0.25rem; padding-top: 1.75rem;
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center;
 }
-.workflow-globe { height: 9rem; }
-.workflow-world-text { position: relative; grid-column: 2 / -1; padding-left: 1.5rem; }
-.workflow-world p { max-width: 40rem; color: var(--muted); }
-.workflow-world .workflow-caption { min-height: 2.7em; margin-bottom: 0.5rem; font-size: 1.35rem; line-height: 1.35; color: var(--text); }
+.workflow-globe { height: 5rem; }
+.workflow-world-text { position: relative; grid-column: 2 / -1; padding-left: 1rem; }
+.workflow-world p { font-size: 0.95rem; line-height: 1.35; color: var(--muted); }
+.workflow-world .workflow-caption { min-height: 2.7em; margin-bottom: 0.25rem; font-size: 1.05rem; color: var(--text); }
 @media (max-width: 860px) {
-  .workflow { order: 0; }
-  .workflow-body { margin-top: 3.5rem; }
-  .workflow-slot { height: 6rem; }
-  .workflow-name { font-size: 1.1rem; }
-  .workflow-world { padding-top: 3.5rem; }
-  .workflow-globe { height: 7rem; }
+  .machine .states { grid-column: 1; grid-row: auto; }
+  .workflow { width: 100%; max-width: 34rem; margin-inline: auto; }
+  /* The numbered row above the tools picks the step, so only the current one is spelled out. */
+  .workflow.ready + .states { min-height: 15rem; }
+  .workflow.ready + .states li:not(.active) { display: none; }
+  .workflow.ready + .states li { border-bottom: 0; }
 }
 @media (max-width: 560px) {
-  .workflow-step-name { display: none; }
+  #loop { max-width: 17rem; }
   .workflow-world { grid-template-columns: 5.25rem minmax(0, 1fr); align-items: start; }
-  .workflow-world-text { grid-column: 2; padding-left: 1rem; }
-  .workflow-globe { height: 5.25rem; }
-  .workflow-world .workflow-caption { font-size: 1.15rem; min-height: 5.4em; }
+  .workflow-world-text { grid-column: 2; }
+  .workflow-world .workflow-caption { min-height: 4.05em; }
 }
 .site-footer a { color: var(--text); }
 
@@ -542,7 +540,6 @@ nav a:hover { color: var(--text); }
 
 @media (max-width: 860px) {
   .machine { grid-template-columns: 1fr; }
-  #loop { max-width: 26rem; margin-inline: auto; }
 }
 
 /* ---------- Research and media ---------- */
