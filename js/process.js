@@ -132,6 +132,8 @@
 
   // ---------- state & list ----------
   function setActive(i) {
+    // The Autonomio workflow below the diagram follows along (js/workflow.js).
+    document.dispatchEvent(new CustomEvent("approach:step", { detail: i }));
     nodes.forEach((n, k) => n.classList.toggle("active", k === i));
     items.forEach((li, k) => {
       li.classList.toggle("active", k === i);
@@ -254,10 +256,16 @@
   function start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
+  // Run while either the diagram or the workflow that follows it is on screen.
   let inView = false;
-  new IntersectionObserver((e) => {
-    inView = e[0].isIntersecting;
+  const visible = new Set();
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    inView = visible.size > 0;
     inView && !document.hidden ? start() : stop();
-  }, { threshold: 0.2 }).observe(svg);
+  }, { threshold: 0.2 });
+  watcher.observe(svg);
+  const follower = document.querySelector(".workflow");
+  if (follower) watcher.observe(follower);
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : inView && start()));
 })();

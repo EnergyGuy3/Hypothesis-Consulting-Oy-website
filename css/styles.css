@@ -369,11 +369,8 @@ nav a:hover { color: var(--text); }
   .principles { grid-template-columns: 1fr; }
 }
 
-/* approach.html: pointer to the Autonomio section on the main page */
-.approach-tools { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.75rem; border-top: 1px solid var(--line); color: var(--muted); }
-
 /* Autonomio on the main page. The section borrows autonom.io's slate, blue
-   and Finlandica; the weave and its pictures are drawn by js/symbiosis.js. */
+   and Finlandica. The animated workflow is on approach.html (.workflow). */
 .symbiosis {
   --autonomio: #9fb7d9; --slate: #191d22; --slate-line: #2c343b; --slate-muted: #a3acb2;
   background: var(--slate); color: #f7f7f2;
@@ -395,30 +392,20 @@ nav a:hover { color: var(--text); }
 .sym-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 1px solid var(--slate-line); color: var(--slate-muted); }
 .sym-key span::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.55em; background: var(--leaf); }
 .sym-key .sym-key-tools::before { background: var(--autonomio); }
-.sym-body { position: relative; margin-top: 2rem; }
-.sym-weave { position: absolute; max-width: none; image-rendering: pixelated; pointer-events: none; }
 .sym-stages {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto 9rem auto; column-gap: 1.5rem;
+  list-style: none; margin: 2rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 1.5rem;
 }
 .sym-stage { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
 .sym-stage p { font-size: 1rem; line-height: 1.4; transition: color .3s; }
 .sym-ours { align-self: end; padding-bottom: 1.25rem; color: color-mix(in srgb, var(--leaf) 55%, #f7f7f2); }
-.sym-tool { padding-top: 1.1rem; }
+.sym-tool { padding-top: 1.1rem; border-top: 1px solid var(--autonomio); }
 .sym-tool h3 { font-size: clamp(1.6rem, 1rem + 1.2vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 .sym-tool h3 a { color: #f7f7f2; text-decoration: none; transition: color .3s; }
 .sym-tool h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .sym-tool p { margin-top: 0.5rem; color: var(--slate-muted); }
-.sym-stage.on h3 a { color: var(--autonomio); }
-.sym-stage.on p { color: #f7f7f2; }
-/* The world model that every tool feeds. Its first column matches the first stage above. */
-.sym-world {
-  position: relative; margin-top: 2.5rem; padding: 5.5rem 0 2.5rem;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 1.5rem; align-items: start;
-}
-.sym-roots { position: absolute; left: 0; top: 0; max-width: none; image-rendering: pixelated; pointer-events: none; }
-.sym-globe { height: 9rem; }
-.sym-world-text { position: relative; grid-column: 2 / -1; }
+/* The world model that every tool feeds */
+.sym-world { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--slate-line); }
 .sym-world h3 { font-size: clamp(1.6rem, 1rem + 1.2vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 .sym-world h3 a { color: #f7f7f2; text-decoration: none; }
 .sym-world h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -428,17 +415,56 @@ nav a:hover { color: var(--text); }
 .tooling-links { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .tooling-links a { color: #f7f7f2; text-underline-offset: 0.3em; text-decoration-color: var(--autonomio); }
 @media (max-width: 1000px) {
-  .sym-stages { grid-template-columns: 1fr; grid-template-rows: none; }
-  .sym-stage { grid-row: auto; grid-template-rows: auto auto; grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: 1.5rem; }
-  .sym-slot { grid-column: 1; grid-row: 1 / 3; }
-  .sym-ours { grid-column: 2; grid-row: 1; align-self: start; padding: 1.4rem 0 0.75rem; }
-  .sym-tool { grid-column: 2; grid-row: 2; padding: 0 0 1.4rem; }
+  .sym-stages { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 2rem; }
+  .sym-stage { grid-row: auto; grid-template-rows: auto auto; }
   .sym-stage p { max-width: 32rem; }
-  .sym-world { margin-top: 0; padding-top: 3rem; padding-bottom: 0; grid-template-columns: 5.25rem minmax(0, 1fr); }
-  .sym-world-text { grid-column: 2; }
-  .sym-globe { height: 5.25rem; }
 }
 @media (max-width: 860px) { .sym-head { grid-template-columns: 1fr; } }
+
+/* approach.html: the Autonomio workflow in step with the diagram (js/workflow.js) */
+.workflow {
+  position: relative; grid-column: 1 / -1; order: 1;
+  font-family: "Finlandica", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+.workflow canvas { position: absolute; left: 0; top: 0; max-width: none; image-rendering: pixelated; pointer-events: none; }
+.workflow ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.workflow .workflow-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.workflow-steps button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: grid; justify-items: center; gap: 0.4rem; color: var(--muted); font-size: 1.05rem;
+}
+.workflow-steps button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.workflow-steps .state-n { order: 1; }
+.workflow-steps button:hover, .workflow-steps button[aria-current] { color: var(--text); }
+.workflow-steps button[aria-current] .state-n { background: var(--leaf); border-color: var(--leaf); color: var(--night); }
+.workflow-body { position: relative; margin-top: 4.5rem; }
+.workflow .workflow-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }
+.workflow-slot { display: block; height: 8rem; }
+.workflow-name { display: block; margin-top: 0.6rem; font-size: 1.5rem; line-height: 1.2; color: var(--muted); transition: color .3s; }
+.workflow-tool.on .workflow-name { color: var(--text); }
+.workflow-world {
+  position: relative; margin-top: 0.75rem; padding-top: 4.5rem;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center;
+}
+.workflow-globe { height: 9rem; }
+.workflow-world-text { position: relative; grid-column: 2 / -1; padding-left: 1.5rem; }
+.workflow-world p { max-width: 40rem; color: var(--muted); }
+.workflow-world .workflow-caption { min-height: 2.7em; margin-bottom: 0.5rem; font-size: 1.35rem; line-height: 1.35; color: var(--text); }
+@media (max-width: 860px) {
+  .workflow { order: 0; }
+  .workflow-body { margin-top: 3.5rem; }
+  .workflow-slot { height: 6rem; }
+  .workflow-name { font-size: 1.1rem; }
+  .workflow-world { padding-top: 3.5rem; }
+  .workflow-globe { height: 7rem; }
+}
+@media (max-width: 560px) {
+  .workflow-step-name { display: none; }
+  .workflow-world { grid-template-columns: 5.25rem minmax(0, 1fr); align-items: start; }
+  .workflow-world-text { grid-column: 2; padding-left: 1rem; }
+  .workflow-globe { height: 5.25rem; }
+  .workflow-world .workflow-caption { font-size: 1.15rem; min-height: 5.4em; }
+}
 .site-footer a { color: var(--text); }
 
 /* Motto with the Kant denoising animation */

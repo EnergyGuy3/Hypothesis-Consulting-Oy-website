@@ -9,10 +9,10 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 - `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
-- `js/process.js`: the project process as an animated state machine with feedback loops
+- `js/process.js`: the project process as an animated state machine with feedback loops; announces each step so that the Autonomio workflow below it follows
 - `js/services.js`: one small canvas animation per service (including the mentoring exchange that flips direction, the startup team that forms and grows, the grant application written until it clears the funding threshold, the agents that join a development team's existing tools, and the papers screened and mapped into a review)
 - `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
-- `js/symbiosis.js`: the Autonomio section on the main page: two pixel strands (our people, Autonomio's tools) weave through the stages of a project, light each tool, and every tool feeds the world model below them (pauses off screen, still for reduced motion)
+- `js/workflow.js`: the Autonomio workflow on `approach.html`, in step with the six project steps: a signal runs from the step to the tools it uses, and they feed the world model (pauses off screen, still for reduced motion). The main page has the Autonomio text only
 - `js/research.js`: filters for the research and media list, and its citation bars
 - `js/main.js`: header and footer behaviour
 - `blog/posts/*.md`: blog posts in Markdown; `blog/*.html` are generated from them
