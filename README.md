@@ -7,14 +7,14 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 - `index.html`: all page content (hero, services and approach introductions, Autonomio, about, blog, contact)
 - `services.html`: the services, opened from the Services menu item and the buttons on the main page
 - `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
-- `research.html`: the team model (services and the experts a typical team brings together), media and talks, and the personal publications of Matti and Ilkka behind one button each, opened from the Research & media menu item
+- `research.html`: the team model (services and the experts a typical team brings together), the company's own publications and media (an empty framework for now), and the personal publications, media, talks and podcasts of Matti and Ilkka behind one button each, opened from the Research & media menu item
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops; announces each step so that the Autonomio workflow below it follows
 - `js/services.js`: one small canvas animation per service (including the mentoring exchange that flips direction, the startup team that forms and grows, the grant application written until it clears the funding threshold, the agents that join a development team's existing tools, and the papers screened and mapped into a review)
 - `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
 - `js/workflow.js`: the Autonomio workflow on `approach.html`, in step with the six project steps: a signal runs from the step to the tools it uses, and they feed the world model (pauses off screen, still for reduced motion). The main page has a short Autonomio text only
-- `js/research.js`: filters for the media list, and the citation bars in the personal publications
+- `js/research.js`: filters for the three publication lists, the note while the company list is empty, and the citation bars
 - `js/main.js`: header and footer behaviour
 - `blog/posts/*.md`: blog posts in Markdown; `blog/*.html` are generated from them
 - `tools/build_blog.py`: builds the blog; `tests/`: its unit tests
@@ -48,7 +48,7 @@ Run the tests with `python -m pytest tests`.
 
 ## Research list
 
-The media list and Matti's publications in `research.html` come from the research portfolio of 2026-11-02; Ilkka's come from OpenAlex profile A5050436336 plus the 2021 COVID-19 article, which OpenAlex files under a namesake. Citation counts are from OpenAlex (December 2026); update them now and then, together with the bar widths (`--cites`, citations divided by those of the most cited article in the same list).
+To add a company publication, follow the comment above that section in `research.html`; the note that says it is empty goes away by itself. Matti's list comes from the research portfolio of 2026-11-02; Ilkka's comes from OpenAlex profile A5050436336 plus the 2021 COVID-19 article, which OpenAlex files under a namesake. Citation counts are from OpenAlex (December 2026); update them now and then, together with the bar widths (`--cites`, citations divided by those of the most cited article in the same list).
 
 ## Placeholders to replace
 

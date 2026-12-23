@@ -640,7 +640,10 @@ a.pub-title:hover { text-decoration-color: var(--leaf); }
   .pub-cites::after { left: 0; right: auto; }
 }
 
-/* One button per person; opens that person's own publications */
+/* Shown while the company list has nothing under the chosen filter */
+.pubs-empty { margin: 0; padding: 2.75rem 1.5rem; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
+.pubs-empty[hidden] { display: none; }
+/* One button per person; opens that person's own publications and media */
 .person-pubs { border: 1px solid var(--line); border-radius: 14px; background: var(--night-2); }
 .person-pubs + .person-pubs { margin-top: 1rem; }
 .person-pubs summary {
@@ -658,7 +661,8 @@ a.pub-title:hover { text-decoration-color: var(--leaf); }
 .person-pubs img { width: 3.25rem; height: 3.25rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .person-pubs-name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
 .person-pubs-count { margin-left: auto; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-.person-pubs .pubs, .person-pubs .pub-note { margin-inline: 1.25rem; }
+.person-pubs .pub-filters, .person-pubs .pubs, .person-pubs .pub-note { margin-inline: 1.25rem; }
+.person-pubs .pub-filters { margin-top: 0.5rem; }
 .person-pubs .pub-note { margin-bottom: 1.25rem; }
 @media (max-width: 480px) {
   .person-pubs summary { flex-wrap: wrap; position: relative; padding-right: 3rem; }
