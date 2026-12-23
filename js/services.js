@@ -521,7 +521,58 @@
     ctx.beginPath(); ctx.arc(px, py + r * 2.7, r * 1.9, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
   }
 
-  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup, grant, agents };
+  /* ---------- 12. Research pipeline: papers are screened, mapped and written up with their sources ---------- */
+  const KEPT = [[0.45, 0.24], [0.6, 0.14], [0.52, 0.52], [0.66, 0.42], [0.46, 0.82], [0.63, 0.78]];
+  const CITES = [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5], [2, 5]];
+  function research(ctx, w, h, t) {
+    const cyc = 7.5, u = t % cyc;
+    const out = 1 - ease((u - 6.6) / 0.8);            // everything fades before the loop restarts
+    const gate = w * 0.31, N = 18;
+    const pw = Math.max(5, w * 0.026), ph = pw * 1.3;
+    // the map of the literature: links between the papers that were kept
+    CITES.forEach(([a, b], i) => {
+      const f = ease((u - 1.7 - i * 0.08) / 0.4);
+      if (f <= 0) return;
+      const A = KEPT[a], B = KEPT[b];
+      ctx.strokeStyle = rgba(C.signal, 0.55 * out); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(A[0] * w, A[1] * h); ctx.lineTo(lerp(A[0], B[0], f) * w, lerp(A[1], B[1], f) * h); ctx.stroke();
+    });
+    // the papers: every third one is relevant and passes the screening
+    for (let i = 0; i < N; i++) {
+      const sx = (0.03 + 0.22 * hash(i + 71)) * w, sy = (0.1 + 0.8 * ((i * 7) % N) / (N - 1)) * h;
+      const start = 0.35 + i * 0.05, keep = i % 3 === 0 ? KEPT[i / 3] : null;
+      const f = ease((u - start) / 1.1);
+      let x, y, a = ease(u / 0.4) * 0.8, col = C.muted;
+      if (keep) {
+        x = lerp(sx, keep[0] * w, f); y = lerp(sy, keep[1] * h, f);
+        if (x > gate) { col = C.leaf; a = 1; }
+      } else {
+        x = lerp(sx, gate - pw * (1 + 7 * hash(i + 90)), f); y = sy; a *= 1 - 0.65 * ease((u - start - 0.5) / 0.7);
+      }
+      ctx.fillStyle = v("--night", "#0d1b1e"); ctx.fillRect(x - pw / 2, y - ph / 2, pw, ph);
+      ctx.fillStyle = rgba(col, 0.25 * a * out); ctx.fillRect(x - pw / 2, y - ph / 2, pw, ph);
+      ctx.strokeStyle = rgba(col, a * out); ctx.lineWidth = 1.2; ctx.strokeRect(x - pw / 2, y - ph / 2, pw, ph);
+    }
+    // the screening line
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = rgba(C.amber, 0.9 * out); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gate, h * 0.05); ctx.lineTo(gate, h * 0.95); ctx.stroke();
+    ctx.setLineDash([]);
+    // the review: each line is written with a marker for its source
+    const dx = w * 0.78, dy = h * 0.12, dw = w * 0.19, dh = h * 0.76;
+    ctx.strokeStyle = rgba(C.text, 0.55 * out); ctx.lineWidth = 1; ctx.strokeRect(dx, dy, dw, dh);
+    for (let i = 0; i < 6; i++) {
+      const f = ease((u - 2 - i * 0.22) / 0.3);
+      if (f <= 0) continue;
+      const y = dy + dh * (0.14 + i * 0.145), x = dx + 6, len = (dw - 20) * (i === 5 ? 0.6 : 0.8 + 0.2 * hash(i + 4));
+      ctx.strokeStyle = rgba(C.text, 0.65 * out); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len * f, y); ctx.stroke();
+      ctx.fillStyle = rgba(C.leaf, f * out);
+      ctx.beginPath(); ctx.arc(dx + dw - 6, y, 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const VIZ = { branches, lifecycle, futures, heat, power, fit, review, mentor, startup, grant, agents, research };
 
   const items = canvases.map((c) => ({ c, ctx: c.getContext("2d"), fn: VIZ[c.dataset.viz], w: 0, h: 0, on: false }));
   function size() {

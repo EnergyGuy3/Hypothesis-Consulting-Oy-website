@@ -9,7 +9,7 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 - `css/styles.css`: design tokens and layout
 - `js/network.js`: the live neural network in the hero, which also translates rules of logic into plain English (canvas; pauses off screen, still frame for reduced motion)
 - `js/process.js`: the project process as an animated state machine with feedback loops
-- `js/services.js`: one small canvas animation per service (including the mentoring exchange that flips direction, the startup team that forms and grows, the grant application written until it clears the funding threshold, and the agents that join a development team's existing tools)
+- `js/services.js`: one small canvas animation per service (including the mentoring exchange that flips direction, the startup team that forms and grows, the grant application written until it clears the funding threshold, the agents that join a development team's existing tools, and the papers screened and mapped into a review)
 - `js/motto.js`: Kant portrait denoising from noise with a classifier read-out (illustration; portrait embedded as 96x96 greyscale)
 - `js/tooling.js`: the Autonomio credit, stepping through the tools with an illustrative log line (pauses off screen, still for reduced motion)
 - `js/research.js`: filters for the research and media list, and its citation bars
