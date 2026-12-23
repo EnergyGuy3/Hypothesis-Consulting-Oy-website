@@ -27,6 +27,18 @@
   };
 
   const SPRITES = [
+    // Milfoil: the feathery plant
+    ["......p......",
+     ".g...ppp...g.",
+     "..g...g...g..",
+     "...g..g..g...",
+     "g...g.g.g...g",
+     ".g...ggg...g.",
+     "..g...g...g..",
+     "...g..g..g...",
+     "....g.g.g....",
+     ".....ggg.....",
+     "......g......"],
     // Canary: the bird, reading
     [".....yyyy....",
      "....yyyykyoo.",
@@ -63,18 +75,6 @@
      "..ooo.o.ooo..",
      "...oo.o.oo...",
      "....o.o.o...."],
-    // Milfoil: the feathery plant
-    ["......p......",
-     ".g...ppp...g.",
-     "..g...g...g..",
-     "...g..g..g...",
-     "g...g.g.g...g",
-     ".g...ggg...g.",
-     "..g...g...g..",
-     "...g..g..g...",
-     "....g.g.g....",
-     ".....ggg.....",
-     "......g......"],
     // Galley: a page proof with a correction
     [".wwwwwwwww...",
      ".wwwwwwwww...",
