@@ -5,7 +5,7 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 ## Structure
 
 - `index.html`: all page content (hero, services and approach introductions, Autonomio, about, blog, contact)
-- `services.html`: the services, opened from the Services menu item and the buttons on the main page
+- `services.html`: the services, opened from the Services menu item and the button on the main page
 - `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
 - `research.html`: the company's own publications and media (an empty framework for now), and the personal publications, media, talks and podcasts of Matti and Ilkka behind one button each, opened from the Research & media menu item
 - `css/styles.css`: design tokens and layout
