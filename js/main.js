@@ -19,7 +19,7 @@
       t.addEventListener("click", () => set(t.getAttribute("aria-expanded") !== "true"));
       document.querySelectorAll("#menu a").forEach((a) => a.addEventListener("click", () => set(false)));
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-      window.addEventListener("resize", () => { if (window.innerWidth > 900) set(false); });
+      window.addEventListener("resize", () => { if (window.innerWidth > 1020) set(false); });
     }
 
     const y = document.getElementById("year");
