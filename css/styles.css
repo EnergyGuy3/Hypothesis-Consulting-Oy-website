@@ -325,7 +325,7 @@ nav a:hover { color: var(--text); }
 /* Phone menu: too narrow for the whole menu next to the name (phones, also
    in landscape), so a button opens it as a panel under the header */
 .nav-toggle { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .nav-toggle {
     display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem;
     background: none; border: 0; color: var(--text); cursor: pointer;
@@ -356,7 +356,7 @@ nav a:hover { color: var(--text); }
   #menu li:last-child { border-bottom: 0; padding-top: 1.25rem; }
   #menu .nav-cta { display: inline-block; padding: 0.6rem 1.4rem; }
 }
-@media (max-width: 900px) and (max-height: 540px) {
+@media (max-width: 1020px) and (max-height: 540px) {
   #menu { flex-direction: row; flex-wrap: wrap; gap: 0 1.75rem; padding-bottom: 1rem; }
   #menu li { border-bottom: 0; }
   #menu li:last-child { padding-top: 0; }
@@ -725,3 +725,23 @@ nav a[aria-current="page"] { color: var(--text); }
 @media (min-width: 1280px) { .people-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; } }
 @media (max-width: 1000px) { .people-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .people-5 { grid-template-columns: 1fr; } }
+
+/* ---------- Customer cases (cases.html): who it was for, then question, test and result ---------- */
+.cases { padding-bottom: clamp(5rem, 11vw, 9rem); }
+.case-list { list-style: none; margin: 0; padding: 0; }
+.case {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block: 2.25rem; border-top: 1px solid var(--line);
+}
+.case:last-child { border-bottom: 1px solid var(--line); }
+.case h2 { font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.25; }
+.case-head p { margin-top: 0.5rem; color: var(--muted); font-size: 0.94rem; }
+.case-story { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 2.5vw, 2.25rem); }
+.case-story dt { color: var(--leaf); font-weight: 600; font-size: 0.94rem; }
+.case-story dd { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
+/* Placeholders stay visibly unfinished until real, approved cases replace them */
+.case.is-placeholder { border-top: 1px dashed var(--amber); }
+.case.is-placeholder .case-tag { margin: 0 0 0.6rem; font-family: var(--mono); font-size: 0.8rem; }
+.case.is-placeholder .case-tag, .case.is-placeholder h2 { color: var(--amber); }
+@media (max-width: 860px) { .case { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .case-story { grid-template-columns: 1fr; } }

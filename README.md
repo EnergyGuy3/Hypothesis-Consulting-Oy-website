@@ -7,6 +7,7 @@ Static website for Hypothesis Consulting Oy (English only). Plain HTML, CSS and 
 - `index.html`: all page content (hero, services and approach introductions, Autonomio, about, contact)
 - `services.html`: the services, opened from the Services menu item and the button on the main page
 - `approach.html`: the method and the six project steps, opened from the Approach menu item and the button on the main page
+- `cases.html`: customer cases (customer, question, test, result), opened from the Customer cases menu item
 - `research.html`: the company's own publications and media (an empty framework for now), and the personal publications, media, talks and podcasts of Matti and Ilkka behind one button each, opened from the Research & media menu item
 - `blog.html`: the list of blog posts, opened from the Blog menu item; the list itself is written by `tools/build_blog.py`
 - `css/styles.css`: design tokens and layout

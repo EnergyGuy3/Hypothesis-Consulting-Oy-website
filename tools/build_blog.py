@@ -34,7 +34,7 @@ BLOG_PAGE = ROOT / "blog.html"
 SITE_URL = "https://hypothesisconsulting.fi"
 SITEMAP = ROOT / "sitemap.xml"
 # Other top-level pages listed in the sitemap after the home page
-EXTRA_PAGES = ("services.html", "approach.html", "research.html", "blog.html", "about.html", "privacy.html", "invoicing.html")
+EXTRA_PAGES = ("services.html", "approach.html", "cases.html", "research.html", "blog.html", "about.html", "privacy.html", "invoicing.html")
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 REQUIRED = ("title", "date", "summary")
 
